@@ -5,7 +5,7 @@
 Each scene is a function that gives (seconds, draw); draw(t) returns the picture under the line of text. LINES has the words, with the second they start.
 Only the demo: it starts in the driver's seat and ends on the rack map, without a card, a score, a repo address or a credit line (those stand in the README and the post).
 Boxes, paths, warnings and numbers are the app's own for that moment. The small print says which kind: staged (our drawing, simulated detections) or synthetic
-(the dataset's rendered scenes, the board's detections). The board scene is the board's own recording. 9:16 keeps 220 px at the top, 440 at the foot, 60 left and 140 right free of words."""
+(the dataset's rendered scenes, the board's detections). The board scene runs the app on the boxes the board saved. 9:16 keeps 220 px at the top, 440 at the foot, 60 left and 140 right free of words."""
 import argparse, json, os, re, subprocess, sys
 from pathlib import Path
 import cv2, numpy as np
@@ -29,7 +29,7 @@ SHAPES = {"16x9": dict(size=(1920, 1080), band=(0, 104), type=54, note=(28, 1052
           "9x16": dict(size=(1080, 1920), band=(220, 150), type=50, note=(60, 1470), low=1480, lift=.24)}
 LINES = {"driver": [(0, "You are driving this forklift"), (1.5, "Can you see the worker?"), (3.2, "Behind the rack. You meet in 2.5 s"), (5.2, "Four cameras saw you both")],
          "corner": [(0, "Two cameras see the forklift, two see the worker"), (2.1, "The floor turns red 2.5 s before they meet"), (4.3, "Only now can the driver see the worker"), (6.1, "They pass 0.5 m apart")],
-         "board": [(0, "Now a real detector, on rendered camera views"), (3.1, "Dragonwing IQ-9075: 4 videos at 30 fps, no cloud")],
+         "board": [(0, "Now a real detector, on rendered camera views"), (1.6, "Dragonwing IQ-9075: 4 videos at 30 fps, no cloud")],
          "sight": [(0, "A rack map tells it what the driver can't see"), (3.0, "Now the driver can see the worker")]}
 ORDER = ["driver", "corner", "board", "sight"]
 
@@ -42,6 +42,12 @@ views = {}
 def look_left(camera, degrees):
     c, s = np.cos(np.radians(degrees)), np.sin(np.radians(degrees)); d = camera["target"] - camera["eye"]
     return dict(camera, target=camera["eye"] + np.array([c * d[0] - s * d[1], s * d[0] + c * d[1], d[2]]))
+
+
+def climb(a, b, t):
+    """From the seat to the view from above: up first, then sideways, so that the camera clears the racks instead of flying through one."""
+    c = lerp(a, b, t); early, late = lerp(a, b, min(1.0, t * 1.45)), lerp(a, b, max(0.0, (t - .32) / .68))
+    return dict(c, eye=np.array([*late["eye"][:2], early["eye"][2]]))
 
 
 def view(plan, size):
@@ -81,9 +87,11 @@ def card(im, x, y, seconds):
 
 
 class Filmed:
-    """A saved moment, run through the app once: the camera pictures beside (16:9) or above the floor."""
+    """A saved moment, run through the app once: the camera pictures beside (16:9) or above the floor. first: steps before it warm the app up and are not kept.
+    hold: for our simulated detections, which are left out at random: this many seconds after its last box in a camera, a track the app still follows
+    keeps that box, moved as the track moved. The warnings and the floor do not change. 0 draws only the boxes themselves."""
 
-    def __init__(self, folder, scene, names, plan, fps, last, target, look, words):
+    def __init__(self, folder, scene, names, plan, fps, last, target, look, words, first=0, hold=0.0):
         folder = ROOT / folder; every = {c.id[-4:]: c for c in load_cameras(Path(scene))}; cams = [every[c] for c in names.split(",")]; n = len(cams)
         self.fps, self.steps, self.words, self.look, self.target = fps, [], words, look, target
         if TALL:
@@ -94,10 +102,23 @@ class Filmed:
         for c in range(n):
             for r in map(json.loads, (folder / f"cam{c}.jsonl").open()): rows.setdefault(r["frame"], [[] for _ in range(n)])[c] = [tuple(b) for b in r["boxes"]]
         twin = Twin(cams, Plan.load(ROOT / plan)); films = [cv2.VideoCapture(str(folder / f"cam{c}.mp4")) for c in range(n)]
+        kept = {}
+
+        def boxes(c, f):
+            hot = {i for pair in twin.alarm.active() for i in pair}; out = twin.boxes(c)
+            for q in twin.tracks if hold else ():
+                ends = cams[c].project(np.array([[*q.xy, 0.0], [*q.xy, 1.7 if q.kind == "person" else 2.1]]))[0]
+                if c in q.boxes: kept[c, q.id] = f, q.boxes[c], ends
+                elif f - kept.get((c, q.id), (-9999,))[0] <= hold * fps:
+                    _, b, was = kept[c, q.id]; k = (ends[0, 1] - ends[1, 1]) / (was[0, 1] - was[1, 1]); u, v = ends[0] - k * was[0]; out.append(((k * b[0] + u, k * b[1] + v, k * b[2] + u, k * b[3] + v), q.kind, q.id in hot))
+            return out
         for f in range(last):
-            twin.step(f / fps, rows.get(f, [[] for _ in cams]))
+            twin.step(f / fps, rows.get(f, [[] for _ in cams])); drawn = [boxes(c, f) for c in range(n)]
+            if f < first:
+                for v in films: v.grab()
+                self.steps.append(None); continue
             pics = [cv2.resize(v.read()[1], (self.tw, self.th + self.cut), interpolation=cv2.INTER_AREA)[:, :, ::-1] for v in films]
-            self.steps.append((twin.state(), twin.next_alert(), [twin.boxes(c) for c in range(n)], pics))
+            self.steps.append((twin.state(), twin.next_alert(), drawn, pics))
         self.view = view(plan, self.floor[2:])
 
     def draw(self, second, turn=0.0):
@@ -121,7 +142,8 @@ def driver():
     v = view(CORNER, (BW, BH)); smooth, seats = {}, {}; go, hold, rise = 3.2, 2.0, 1.4; above = raised(orbit((*event["where"], .5), 23 if not TALL else 27, -35, 55), (BW, BH), LOW)
 
     def state(f): i = int(np.clip(f, 0, len(rows) - 2)); return between(rows[i]["state"], rows[i + 1]["state"], float(np.clip(f - i, 0, 1)))
-    def frame(t): return at + min(0.0, (t - go) * .5 * rate) + max(0.0, t - go - hold - rise) * .5 * rate
+    first = next(i for i, r in enumerate(rows) if any(o["id"] == event["forklift"] for o in r["state"]["objects"])); pace = min(.5, (at - first - 1) / (go * rate))      # there is a truck to sit in from the first picture
+    def frame(t): return at + min(0.0, (t - go) * pace * rate) + max(0.0, t - go - hold - rise) * .5 * rate
     for k in range(9 * FPS):                                          # the smoothed heading, once from the start, as replay.py has it
         truck = next((o for o in state(frame(k / FPS))["objects"] if o["id"] == event["forklift"]), None)
         if not truck: continue
@@ -136,7 +158,7 @@ def driver():
                 if shown and o["id"] == event["person"]: o["reveal"] = True
             if not shown: s["conflicts"] = []
         if TALL and shown: seat = look_left(seat, 20 * X.smooth((t - go) / .5))      # a tall picture is too narrow for the rack beside the driver
-        im = v.draw(s, seat if up == 0 else above if up == 1 else lerp(seat, above, up)).copy(); note(im, STAGED)
+        im = v.draw(s, seat if up == 0 else above if up == 1 else climb(seat, above, up)).copy(); note(im, STAGED)
         if shown and up == 0: card(im, S["note"][0], 28, event["seconds"])
         return im
     return 7.4, draw
@@ -144,26 +166,16 @@ def driver():
 
 def corner():
     look = (18, -35, 55) if not TALL else (20, -35, 55)
-    f = Filmed("runs/clips/staged_corner", ROOT / "runs/clips/staged_corner/scene", "0000,0001,0002,0003", CORNER, 24, 143, (-65.6, -81.3, .5), look, STAGED)
+    f = Filmed("runs/clips/staged_corner", ROOT / "runs/clips/staged_corner/scene", "0000,0001,0002,0003", CORNER, 24, 143, (-65.6, -81.3, .5), look, STAGED, hold=.25)
     def when(t): return .375 + t * .595 if t < 2.1 else 1.625 + max(0.0, t - 3.3)        # slowed up to the warning at 1.62 s, held 1.2 s, then as filmed
     return 7.5, lambda t: f.draw(when(t), 5 * t / 7.5 - 2.5)
 
 
 def board():
-    """The board's own recording of cameras 0000, 0018, 0004 and 0012, from the moment every truck and person in view has a box; tall shapes put its two halves one above the other."""
-    v = cv2.VideoCapture(str(ROOT / "runs/clips/live_board_020b/screen.mp4")); start = round(16.1 * 30); last = [-2]
-
-    def draw(t):
-        f = start + round(t * 30)
-        if last[0] != f - 1: v.set(cv2.CAP_PROP_POS_FRAMES, f)
-        last[0] = f; p = v.read()[1][:, :, ::-1].copy()
-        im = np.full((BH, BW, 3), INK, np.uint8)
-        if not TALL: n = round(480 * BH / 1080); at = [(0, 0, n, BH, p[:, :480])]; left, top = n, 0
-        else: at = [(i % 2 * 540, i // 2 * 304, 540, 304, p[i * 270:i * 270 + 270, :480]) for i in range(4)]; left, top = 0, 608
-        for x, y, w, h, q in at: im[y:y + h, x:x + w] = cv2.resize(q, (w, h), interpolation=cv2.INTER_AREA if h < 270 or not TALL else cv2.INTER_CUBIC)
-        k = max((BW - left) / 1440, (BH - top) / 985); w, h = round((BW - left) / k), round((BH - top) / k)      # the floor fills the rest; its totals start at row 990 and stay out
-        im[top:, left:] = cv2.resize(p[:h, 480:480 + w], (BW - left, BH - top), interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC); note(im, SYNTHETIC, left); return im
-    return 6.2, draw
+    """Scene 020 at 53.75 s through the app, with the boxes the board saved (runs/bd; made by scene_clip.sh board_020_54b 020 0001,0018,0000,0004 configs/building_a.json 50 14 ...).
+    It starts clear; the warning at 54.6 s stays on. In the truth the worker is within 1.5 m of the truck from 56.8 s."""
+    f = Filmed("runs/clips/board_020_54b", os.path.expanduser("~/Datasets/smartspaces-2026/val/Warehouse_020"), "0001,0018,0000,0004", "configs/building_a.json", 30, 240, (-94.8, -65, .5), {"16x9": (16, 110, 55), "4x5": (14, 110, 55), "9x16": (18, 110, 55)}[a.shape], SYNTHETIC, first=105)
+    return 3.7, lambda t: f.draw(3.75 + t)
 
 
 def explained(name, run, plan, words, pace, **look):
