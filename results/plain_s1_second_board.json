@@ -1,0 +1,82 @@
+{
+ "plain": {
+  "camera 0 worker": {
+   "shown": 72,
+   "found": 72,
+   "share": 1.0,
+   "median_iou": 0.75,
+   "conf": 0.88
+  },
+  "camera 0 forklift": {
+   "shown": 72,
+   "found": 0,
+   "share": 0.0,
+   "median_iou": 0.0,
+   "conf": null
+  },
+  "camera 1 worker": {
+   "shown": 72,
+   "found": 28,
+   "share": 0.39,
+   "median_iou": 0.0,
+   "conf": 0.48
+  },
+  "camera 1 forklift": {
+   "shown": 72,
+   "found": 0,
+   "share": 0.0,
+   "median_iou": 0.0,
+   "conf": null
+  },
+  "camera 2 worker": {
+   "shown": 72,
+   "found": 39,
+   "share": 0.54,
+   "median_iou": 0.7,
+   "conf": 0.83
+  },
+  "camera 2 forklift": {
+   "shown": 72,
+   "found": 0,
+   "share": 0.0,
+   "median_iou": 0.0,
+   "conf": null
+  },
+  "camera 3 worker": {
+   "shown": 72,
+   "found": 66,
+   "share": 0.92,
+   "median_iou": 0.95,
+   "conf": 0.95
+  },
+  "camera 3 forklift": {
+   "shown": 72,
+   "found": 0,
+   "share": 0.0,
+   "median_iou": 0.0,
+   "conf": null
+  },
+  "worker floor": {
+   "off_truth_m": {
+    "0": 0.05,
+    "1": 0.08,
+    "2": 0.17,
+    "3": 0.08
+   },
+   "views_apart_median_m": 0.14,
+   "views_apart_p90_m": 0.28,
+   "pairs": 216
+  },
+  "truck floor": {
+   "off_truth_m": {
+    "0": null,
+    "1": null,
+    "2": null,
+    "3": null
+   },
+   "views_apart_median_m": null,
+   "views_apart_p90_m": null,
+   "pairs": 0
+  }
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "what": "The board's detector (sha256 10d23950...) on our plain 3D drawing of the staged corner: frames with the right box, of frames where it shows",
+ "views": {
+  "view 1 truck": {
+   "until_both": [
+    0,
+    55
+   ],
+   "until_closest": [
+    0,
+    100
+   ]
+  },
+  "view 1 worker": {
+   "until_both": [
+    0,
+    0
+   ],
+   "until_closest": [
+    35,
+    45
+   ]
+  },
+  "view 2 truck": {
+   "until_both": [
+    0,
+    0
+   ],
+   "until_closest": [
+    0,
+    39
+   ]
+  },
+  "view 2 worker": {
+   "until_both": [
+    55,
+    55
+   ],
+   "until_closest": [
+    100,
+    100
+   ]
+  },
+  "view 3 truck": {
+   "until_both": [
+    0,
+    0
+   ],
+   "until_closest": [
+    0,
+    42
+   ]
+  },
+  "view 3 worker": {
+   "until_both": [
+    55,
+    55
+   ],
+   "until_closest": [
+    100,
+    100
+   ]
+  },
+  "view 4 truck": {
+   "until_both": [
+    0,
+    55
+   ],
+   "until_closest": [
+    0,
+    100
+   ]
+  },
+  "view 4 worker": {
+   "until_both": [
+    0,
+    0
+   ],
+   "until_closest": [
+    23,
+    29
+   ]
+  }
+ }
+}

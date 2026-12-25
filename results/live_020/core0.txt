@@ -1,0 +1,71 @@
+0:00:00.041315269    37 0xaaab08560aa0 WARN                 default gstsfelement.c:97:gst_sf_create_audio_template_caps: format 0x120000: 'AVR (Audio Visual Research)' is not mapped
+0:00:00.041352092    37 0xaaab08560aa0 WARN                 default gstsfelement.c:97:gst_sf_create_audio_template_caps: format 0x180000: 'CAF (Apple Core Audio File)' is not mapped
+0:00:00.041359540    37 0xaaab08560aa0 WARN                 default gstsfelement.c:97:gst_sf_create_audio_template_caps: format 0x100000: 'HTK (HMM Tool Kit)' is not mapped
+0:00:00.041364384    37 0xaaab08560aa0 WARN                 default gstsfelement.c:97:gst_sf_create_audio_template_caps: format 0xc0000: 'MAT4 (GNU Octave 2.0 / Matlab 4.2)' is not mapped
+0:00:00.041367509    37 0xaaab08560aa0 WARN                 default gstsfelement.c:97:gst_sf_create_audio_template_caps: format 0xd0000: 'MAT5 (GNU Octave 2.1 / Matlab 5.0)' is not mapped
+0:00:00.041371572    37 0xaaab08560aa0 WARN                 default gstsfelement.c:97:gst_sf_create_audio_template_caps: format 0x210000: 'MPC (Akai MPC 2k)' is not mapped
+0:00:00.041374749    37 0xaaab08560aa0 WARN                 default gstsfelement.c:97:gst_sf_create_audio_template_caps: format 0x230000: 'MPEG-1/2 Audio' is not mapped
+0:00:00.041380113    37 0xaaab08560aa0 WARN                 default gstsfelement.c:97:gst_sf_create_audio_template_caps: format 0xe0000: 'PVF (Portable Voice Format)' is not mapped
+0:00:00.041384072    37 0xaaab08560aa0 WARN                 default gstsfelement.c:97:gst_sf_create_audio_template_caps: format 0x160000: 'SD2 (Sound Designer II)' is not mapped
+0:00:00.041388603    37 0xaaab08560aa0 WARN                 default gstsfelement.c:97:gst_sf_create_audio_template_caps: format 0x190000: 'WVE (Psion Series 3)' is not mapped
+0:00:00.050459681    37 0xaaab08560aa0 WARN              cudaloader gstcudaloader.cpp:358:gst_cuda_load_library_once_func: Could not open library libcuda.so.1, libcuda.so.1: cannot open shared object file: No such file or directory
+0:00:00.181492027    37 0xaaab08560aa0 WARN               vadisplay gstvadisplay.c:401:gst_va_display_initialize:<vadisplaydrm0> vaInitialize: unknown libva error
+0:00:00.351125621    37 0xaaab08560aa0 WARN                  ladspa gstladspa.c:509:plugin_init:<plugin234> no LADSPA plugins found, check LADSPA_PATH
+0:00:00.410514400    37 0xaaab08560aa0 ERROR             qtiqmmfsrc camera_source_context.cc:1631:gst_qmmf_context_get_static_meta: QMMF Recorder Connect failed!
+0:00:00.410590963    37 0xaaab08560aa0 WARN                 default camera_source_utils.cc:1104:gst_qmmfsrc_get_jpeg_resolution_range: JPEG resolution capability not available (caps is NULL), using default: 16x16 to 8192x5440
+0:00:00.410597630    37 0xaaab08560aa0 WARN                 default camera_source_utils.cc:1151:gst_qmmfsrc_get_bayer_resolution_range: Bayer resolution capability not available (caps is NULL), using default: 16x16 to 8192x5440
+0:00:00.410602369    37 0xaaab08560aa0 WARN                 default camera_source_utils.cc:1196:gst_qmmfsrc_get_raw_resolution_range: RAW resolution capability not available (caps is NULL), using default: 16x16 to 8192x5440
+0:00:00.410606067    37 0xaaab08560aa0 WARN                 default camera_source_utils.cc:1078:gst_qmmfsrc_get_max_fps: Max FPS capability not available (caps is NULL), using default: 120
+0:00:00.410611380    37 0xaaab08560aa0 WARN                 default camera_source_utils.cc:1237:gst_qmmfsrc_check_format: Format 0x14 not available (caps is NULL), assuming not supported
+0:00:00.410614765    37 0xaaab08560aa0 WARN                 default camera_source_utils.cc:1237:gst_qmmfsrc_check_format: Format 0x120 not available (caps is NULL), assuming not supported
+0:00:00.410617890    37 0xaaab08560aa0 WARN                 default camera_source_utils.cc:1237:gst_qmmfsrc_check_format: Format 0x22 not available (caps is NULL), assuming not supported
+0:00:00.410620911    37 0xaaab08560aa0 WARN                 default camera_source_utils.cc:1078:gst_qmmfsrc_get_max_fps: Max FPS capability not available (caps is NULL), using default: 120
+0:00:00.410624765    37 0xaaab08560aa0 WARN                 default camera_source_utils.cc:1078:gst_qmmfsrc_get_max_fps: Max FPS capability not available (caps is NULL), using default: 120
+os_same_file_description couldn't determine if two DRM fds reference the same file description. (Operation not permitted)
+Let's just assume that file descriptors for the same file probablyshare the file description instead. This may cause problems whenthat isn't the case.
+0:00:00.446843295    37 0xaaab08560aa0 WARN                 default camera_source_utils.cc:1104:gst_qmmfsrc_get_jpeg_resolution_range: JPEG resolution capability not available (caps is NULL), using default: 16x16 to 8192x5440
+0:00:00.446870691    37 0xaaab08560aa0 WARN                 default camera_source_utils.cc:1151:gst_qmmfsrc_get_bayer_resolution_range: Bayer resolution capability not available (caps is NULL), using default: 16x16 to 8192x5440
+0:00:00.446876056    37 0xaaab08560aa0 WARN                 default camera_source_utils.cc:1196:gst_qmmfsrc_get_raw_resolution_range: RAW resolution capability not available (caps is NULL), using default: 16x16 to 8192x5440
+0:00:00.446880119    37 0xaaab08560aa0 WARN                 default camera_source_utils.cc:1078:gst_qmmfsrc_get_max_fps: Max FPS capability not available (caps is NULL), using default: 120
+0:00:00.446886108    37 0xaaab08560aa0 WARN                 default camera_source_utils.cc:1237:gst_qmmfsrc_check_format: Format 0x22 not available (caps is NULL), assuming not supported
+0:00:00.446889077    37 0xaaab08560aa0 WARN                 default camera_source_utils.cc:1078:gst_qmmfsrc_get_max_fps: Max FPS capability not available (caps is NULL), using default: 120
+0:00:00.446894077    37 0xaaab08560aa0 WARN                 default camera_source_utils.cc:1078:gst_qmmfsrc_get_max_fps: Max FPS capability not available (caps is NULL), using default: 120
+0:00:00.562946676    37 0xaaab08560aa0 WARN      GST_PLUGIN_LOADING gstplugin.c:520:gst_plugin_register_func: plugin "/usr/lib/aarch64-linux-gnu/gstreamer-1.0/libgstqtiuridecodebin.so" has unknown license "BSD-3-Clause-Clear"
+os_same_file_description couldn't determine if two DRM fds reference the same file description. (Operation not permitted)
+Let's just assume that file descriptors for the same file probablyshare the file description instead. This may cause problems whenthat isn't the case.
+INFO: Initialized TensorFlow Lite runtime.
+VERBOSE: Replacing 311 out of 311 node(s) with delegate (TfLiteQnnDelegate) node, yielding 1 partitions for the whole graph.
+0:00:01.811801620    25 0xffff64001630 WARN                    v4l2 gstv4l2object.c:3560:gst_v4l2_object_reset_compose_region:<v4l2h264dec0:sink> Failed to get default compose rectangle with VIDIOC_G_SELECTION: Invalid argument
+0:00:01.818822533    25 0xffff640018e0 WARN                    v4l2 gstv4l2object.c:2472:gst_v4l2_object_get_streamparm:<v4l2h264dec0:src> VIDIOC_G_PARM failed
+0:00:01.819519046    25 0xffff640018e0 WARN                    v4l2 gstv4l2object.c:3570:gst_v4l2_object_reset_compose_region:<v4l2h264dec0:src> Failed to set default compose rectangle with VIDIOC_S_SELECTION: Invalid argument
+0:00:01.819926131    25 0xffff64001380 WARN         qtimlvconverter mlvconverter.c:1739:gst_ml_video_converter_translate_video_caps:<mlvideoconverter0> Unsupported format: NV12, falling back to RGB!
+0:00:01.907121212    25 0xffff640018e0 WARN          v4l2bufferpool gstv4l2bufferpool.c:1386:gst_v4l2_buffer_pool_dqbuf:<v4l2h264dec0:pool0:src> Driver should never set v4l2_buffer.field to ANY
+VERBOSE: Replacing 311 out of 311 node(s) with delegate (TfLiteQnnDelegate) node, yielding 1 partitions for the whole graph.
+0:00:03.663774765    25 0xffff64002710 WARN                    v4l2 gstv4l2object.c:3560:gst_v4l2_object_reset_compose_region:<v4l2h264dec1:sink> Failed to get default compose rectangle with VIDIOC_G_SELECTION: Invalid argument
+0:00:03.671992037    25 0xffff640029f0 WARN                    v4l2 gstv4l2object.c:2472:gst_v4l2_object_get_streamparm:<v4l2h264dec1:src> VIDIOC_G_PARM failed
+0:00:03.672673342    25 0xffff640029f0 WARN                    v4l2 gstv4l2object.c:3570:gst_v4l2_object_reset_compose_region:<v4l2h264dec1:src> Failed to set default compose rectangle with VIDIOC_S_SELECTION: Invalid argument
+0:00:03.673053655    25 0xffff64001b90 WARN         qtimlvconverter mlvconverter.c:1739:gst_ml_video_converter_translate_video_caps:<mlvideoconverter1> Unsupported format: NV12, falling back to RGB!
+0:00:03.727254594    25 0xffff640029f0 WARN          v4l2bufferpool gstv4l2bufferpool.c:1386:gst_v4l2_buffer_pool_dqbuf:<v4l2h264dec1:pool0:src> Driver should never set v4l2_buffer.field to ANY
+camera 0 core 0: 900 frames, 30.0 fps, 5.4 boxes a frame, 0 not delivered
+camera 1 core 0: 900 frames, 30.0 fps, 5.3 boxes a frame, 0 not delivered
+/local/mnt/workspace/mlg_user_admin/QAIRT/SRC/SNPE_SRC/avante-tools/prebuilt/dsp/hexagon-sdk-5.5.5/ipc/fastrpc/rpcmem/src/rpcmem_android.c:38:dummy call to rpcmem_init, rpcmem APIs will be used from libxdsprpc
+ <E> Failed to set RPC polling time. error code 512
+
+ <E> Failed to set rpc polling time 13006
+ <E> Failed to set RPC polling time
+ <E> Failed to set rpc polling latency 13006
+ <E> Failed to set powerConfig with error 0x32ce
+ # LIBNATIVE: No alternate configuration present in libnative_tls.conf or from LIBNATIVE_CONFIG environment variable - using default thread-local behavior.
+Thu Dec 24 2026 17:20:02.040680: Failed to initialize Wayland EGL display, error: 3001!
+Thu Dec 24 2026 17:20:02.040936: Failed to initialize X11 EGL display, error: 3001!
+Thu Dec 24 2026 17:20:02.049925: Initilized EGL display version: 1.5
+Thu Dec 24 2026 17:20:02.107473: WARNING: Non-GPU dev. Using default alignment of 128
+ <E> Failed to set RPC polling time. error code 512
+
+ <E> Failed to set rpc polling time 13006
+ <E> Failed to set RPC polling time
+ <E> Failed to set rpc polling latency 13006
+ <E> Failed to set powerConfig with error 0x32ce
+/local/mnt/workspace/mlg_user_admin/QAIRT/SRC/SNPE_SRC/avante-tools/prebuilt/dsp/hexagon-sdk-5.5.5/ipc/fastrpc/rpcmem/src/rpcmem_android.c:42:dummy call to rpcmem_deinit, rpcmem APIs will be used from libxdsprpc
+os_same_file_description couldn't determine if two DRM fds reference the same file description. (Operation not permitted)
+Let's just assume that file descriptors for the same file probablyshare the file description instead. This may cause problems whenthat isn't the case.

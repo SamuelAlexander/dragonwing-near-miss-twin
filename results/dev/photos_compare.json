@@ -1,0 +1,115 @@
+{
+ "photos": 934,
+ "frames": 1324,
+ "videos": 15,
+ "closest_bits": 14,
+ "median_bits": 22.0,
+ "photos_at_12_bits_or_less": 0,
+ "control": {
+  "copies": 45,
+  "found_at_12_bits_or_less": 44,
+  "farthest_bits": 14
+ },
+ "closest": [
+  [
+   14,
+   "pics/loco/36867.jpg",
+   "Warehouse_027/Camera_0004 key frame 2"
+  ],
+  [
+   14,
+   "pics/loco/37408.jpg",
+   "Warehouse_022/Camera_0003 key frame 197"
+  ],
+  [
+   16,
+   "pics/factory/7_te6_05.jpg",
+   "Warehouse_026/Camera_0000 key frame 1"
+  ],
+  [
+   16,
+   "pics/factory/7_te7_02.jpg",
+   "Warehouse_026/Camera_0000 key frame 1"
+  ],
+  [
+   16,
+   "pics/loco/32276.jpg",
+   "Warehouse_027/Camera_0004 key frame 1"
+  ],
+  [
+   16,
+   "pics/loco/32484.jpg",
+   "Warehouse_022/Camera_0002 key frame 3"
+  ],
+  [
+   16,
+   "pics/loco/33984.jpg",
+   "Warehouse_027/Camera_0000 key frame 2"
+  ],
+  [
+   16,
+   "pics/loco/34118.jpg",
+   "Warehouse_022/Camera_0002 key frame 63"
+  ],
+  [
+   16,
+   "pics/loco/34414.jpg",
+   "Warehouse_022/Camera_0002 key frame 115"
+  ],
+  [
+   16,
+   "pics/loco/34813.jpg",
+   "Warehouse_022/Camera_0000 key frame 154"
+  ],
+  [
+   16,
+   "pics/loco/34822.jpg",
+   "Warehouse_022/Camera_0002 key frame 35"
+  ],
+  [
+   16,
+   "pics/loco/34848.jpg",
+   "Warehouse_022/Camera_0003 key frame 88"
+  ],
+  [
+   16,
+   "pics/loco/35122.jpg",
+   "Warehouse_026/Camera_0001 key frame 5"
+  ],
+  [
+   16,
+   "pics/loco/35130.jpg",
+   "Warehouse_026/Camera_0001 key frame 6"
+  ],
+  [
+   16,
+   "pics/loco/35930.jpg",
+   "Warehouse_022/Camera_0003 key frame 268"
+  ],
+  [
+   16,
+   "pics/loco/36495.jpg",
+   "Warehouse_022/Camera_0001 key frame 20"
+  ],
+  [
+   16,
+   "pics/loco/36638.jpg",
+   "Warehouse_022/Camera_0003 key frame 111"
+  ],
+  [
+   16,
+   "pics/loco/36642.jpg",
+   "Warehouse_022/Camera_0003 key frame 106"
+  ],
+  [
+   16,
+   "pics/loco/36672.jpg",
+   "Warehouse_027/Camera_0002 key frame 4"
+  ],
+  [
+   16,
+   "pics/loco/36740.jpg",
+   "Warehouse_027/Camera_0002 key frame 1"
+  ]
+ ]
+}

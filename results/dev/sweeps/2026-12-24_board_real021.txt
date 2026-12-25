@@ -1,0 +1,73 @@
+# runs/tune_board.py, 24 Dec 2026, 23:49. Recording 021 on the boxes the shipped 8-bit export (sha 10d23950) made on the IQ-9075. Tuning, not a test.
+== as is
+  ghosts [('12.1%', '8.7%'), ('27.0%', '6.5%'), ('9.8%', '2.4%'), ('19.6%', '57.2%')] id changes 431 
+  at 0.7 false {'ghost person': 4, 'ghost forklift': 2, 'ghost person+forklift': 2, 'passed at 1.5 to 2.5 m': 1, 'truck standing still': 1}
+  on 0.60: caught 12/20, false 16 in 20 min (48 an hour), +14 real but slow; lead 3.4 s to closest, 1.4 s to 1.5 m
+  on 0.70: caught 12/20, false 10 in 20 min (30 an hour), +14 real but slow; lead 2.4 s to closest, 0.6 s to 1.5 m
+  on 0.75: caught 12/20, false 10 in 20 min (30 an hour), +14 real but slow; lead 2.1 s to closest, 0.3 s to 1.5 m
+  on 0.80: caught 12/20, false 8 in 20 min (24 an hour), +14 real but slow; lead 1.4 s to closest, -0.2 s to 1.5 m
+  on 0.85: caught 12/20, false 7 in 20 min (21 an hour), +14 real but slow; lead 1.1 s to closest, -0.3 s to 1.5 m
+  on 0.90: caught 10/20, false 7 in 20 min (21 an hour), +13 real but slow; lead 0.9 s to closest, -0.3 s to 1.5 m
+== predict.MIN_AGE={'person':0.5,'forklift':0.7}
+  ghosts [('12.1%', '8.7%'), ('27.0%', '6.5%'), ('9.8%', '2.4%'), ('19.6%', '57.2%')] id changes 431 
+  at 0.7 false {'ghost person': 5, 'ghost forklift': 4, 'ghost person+forklift': 4, 'passed at 1.5 to 2.5 m': 1, 'truck standing still': 1}
+  on 0.60: caught 12/20, false 21 in 20 min (63 an hour), +15 real but slow; lead 3.4 s to closest, 1.4 s to 1.5 m
+  on 0.70: caught 12/20, false 15 in 20 min (45 an hour), +15 real but slow; lead 2.4 s to closest, 0.6 s to 1.5 m
+  on 0.75: caught 12/20, false 15 in 20 min (45 an hour), +15 real but slow; lead 2.1 s to closest, 0.3 s to 1.5 m
+  on 0.80: caught 12/20, false 12 in 20 min (36 an hour), +14 real but slow; lead 1.4 s to closest, -0.2 s to 1.5 m
+  on 0.85: caught 12/20, false 10 in 20 min (30 an hour), +14 real but slow; lead 1.1 s to closest, -0.3 s to 1.5 m
+  on 0.90: caught 10/20, false 11 in 20 min (33 an hour), +13 real but slow; lead 0.9 s to closest, -0.3 s to 1.5 m
+== predict.MIN_AGE={'person':0.65,'forklift':0.85}
+  ghosts [('12.1%', '8.7%'), ('27.0%', '6.5%'), ('9.8%', '2.4%'), ('19.6%', '57.2%')] id changes 431 
+  at 0.7 false {'ghost person': 5, 'ghost forklift': 4, 'ghost person+forklift': 4, 'passed at 1.5 to 2.5 m': 1, 'truck standing still': 1}
+  on 0.60: caught 12/20, false 21 in 20 min (63 an hour), +14 real but slow; lead 3.4 s to closest, 1.4 s to 1.5 m
+  on 0.70: caught 12/20, false 15 in 20 min (45 an hour), +14 real but slow; lead 2.4 s to closest, 0.6 s to 1.5 m
+  on 0.75: caught 12/20, false 14 in 20 min (42 an hour), +14 real but slow; lead 2.1 s to closest, 0.3 s to 1.5 m
+  on 0.80: caught 12/20, false 11 in 20 min (33 an hour), +14 real but slow; lead 1.4 s to closest, -0.2 s to 1.5 m
+  on 0.85: caught 12/20, false 9 in 20 min (27 an hour), +14 real but slow; lead 1.1 s to closest, -0.3 s to 1.5 m
+  on 0.90: caught 10/20, false 10 in 20 min (30 an hour), +13 real but slow; lead 0.9 s to closest, -0.3 s to 1.5 m
+== predict.MIN_AGE={'person':1.0,'forklift':1.2}
+  ghosts [('12.1%', '8.7%'), ('27.0%', '6.5%'), ('9.8%', '2.4%'), ('19.6%', '57.2%')] id changes 431 
+  at 0.7 false {'ghost person': 4, 'ghost forklift': 2, 'passed at 1.5 to 2.5 m': 1, 'truck standing still': 1, 'ghost person+forklift': 1}
+  on 0.60: caught 12/20, false 15 in 20 min (45 an hour), +13 real but slow; lead 3.4 s to closest, 1.4 s to 1.5 m
+  on 0.70: caught 12/20, false 9 in 20 min (27 an hour), +13 real but slow; lead 2.4 s to closest, 0.6 s to 1.5 m
+  on 0.75: caught 12/20, false 9 in 20 min (27 an hour), +13 real but slow; lead 2.1 s to closest, 0.3 s to 1.5 m
+  on 0.80: caught 12/20, false 7 in 20 min (21 an hour), +13 real but slow; lead 1.4 s to closest, -0.2 s to 1.5 m
+  on 0.85: caught 12/20, false 7 in 20 min (21 an hour), +13 real but slow; lead 1.1 s to closest, -0.3 s to 1.5 m
+  on 0.90: caught 10/20, false 7 in 20 min (21 an hour), +12 real but slow; lead 0.9 s to closest, -0.3 s to 1.5 m
+== predict.MIN_AGE={'person':0.5,'forklift':1.0}
+  ghosts [('12.1%', '8.7%'), ('27.0%', '6.5%'), ('9.8%', '2.4%'), ('19.6%', '57.2%')] id changes 431 
+  at 0.7 false {'ghost person': 5, 'ghost person+forklift': 4, 'ghost forklift': 3, 'passed at 1.5 to 2.5 m': 1, 'truck standing still': 1}
+  on 0.60: caught 12/20, false 20 in 20 min (60 an hour), +15 real but slow; lead 3.4 s to closest, 1.4 s to 1.5 m
+  on 0.70: caught 12/20, false 14 in 20 min (42 an hour), +15 real but slow; lead 2.4 s to closest, 0.6 s to 1.5 m
+  on 0.75: caught 12/20, false 14 in 20 min (42 an hour), +15 real but slow; lead 2.1 s to closest, 0.3 s to 1.5 m
+  on 0.80: caught 12/20, false 11 in 20 min (33 an hour), +14 real but slow; lead 1.4 s to closest, -0.2 s to 1.5 m
+  on 0.85: caught 12/20, false 9 in 20 min (27 an hour), +14 real but slow; lead 1.1 s to closest, -0.3 s to 1.5 m
+  on 0.90: caught 10/20, false 9 in 20 min (27 an hour), +13 real but slow; lead 0.9 s to closest, -0.3 s to 1.5 m
+== tracker.STICKY=5.0
+  ghosts [('12.1%', '8.8%'), ('26.9%', '5.8%'), ('10.0%', '2.4%'), ('20.1%', '56.6%')] id changes 429 
+  at 0.7 false {'ghost person': 5, 'ghost forklift': 2, 'ghost person+forklift': 2, 'passed at 1.5 to 2.5 m': 1, 'truck standing still': 1}
+  on 0.60: caught 12/20, false 17 in 20 min (51 an hour), +14 real but slow; lead 3.4 s to closest, 1.4 s to 1.5 m
+  on 0.70: caught 12/20, false 11 in 20 min (33 an hour), +14 real but slow; lead 2.4 s to closest, 0.6 s to 1.5 m
+  on 0.75: caught 12/20, false 10 in 20 min (30 an hour), +14 real but slow; lead 2.1 s to closest, 0.3 s to 1.5 m
+  on 0.80: caught 12/20, false 8 in 20 min (24 an hour), +14 real but slow; lead 1.4 s to closest, -0.2 s to 1.5 m
+  on 0.85: caught 11/20, false 6 in 20 min (18 an hour), +15 real but slow; lead 0.9 s to closest, -0.3 s to 1.5 m
+  on 0.90: caught 10/20, false 7 in 20 min (21 an hour), +14 real but slow; lead 0.9 s to closest, -0.3 s to 1.5 m
+== tracker.CONFIRM=6
+  ghosts [('11.2%', '7.9%'), ('26.2%', '4.7%'), ('8.5%', '1.9%'), ('18.2%', '54.0%')] id changes 404 
+  at 0.7 false {'ghost person': 3, 'ghost person+forklift': 3, 'ghost forklift': 1, 'passed at 1.5 to 2.5 m': 1, 'truck standing still': 1}
+  on 0.60: caught 12/20, false 15 in 20 min (45 an hour), +13 real but slow; lead 3.4 s to closest, 1.4 s to 1.5 m
+  on 0.70: caught 12/20, false 9 in 20 min (27 an hour), +13 real but slow; lead 2.4 s to closest, 0.6 s to 1.5 m
+  on 0.75: caught 12/20, false 8 in 20 min (24 an hour), +13 real but slow; lead 2.1 s to closest, 0.3 s to 1.5 m
+  on 0.80: caught 12/20, false 6 in 20 min (18 an hour), +13 real but slow; lead 1.4 s to closest, -0.2 s to 1.5 m
+  on 0.85: caught 12/20, false 6 in 20 min (18 an hour), +13 real but slow; lead 1.1 s to closest, -0.3 s to 1.5 m
+  on 0.90: caught 10/20, false 7 in 20 min (21 an hour), +12 real but slow; lead 0.9 s to closest, -0.3 s to 1.5 m
+== tracker.COAST=1.0
+  ghosts [('10.2%', '7.3%'), ('24.7%', '5.5%'), ('8.2%', '2.0%'), ('17.7%', '54.1%')] id changes 378 
+  at 0.7 false {'ghost person': 4, 'ghost forklift': 2, 'ghost person+forklift': 2, 'passed at 1.5 to 2.5 m': 1, 'truck standing still': 1}
+  on 0.60: caught 12/20, false 14 in 20 min (42 an hour), +12 real but slow; lead 3.4 s to closest, 1.4 s to 1.5 m
+  on 0.70: caught 12/20, false 10 in 20 min (30 an hour), +12 real but slow; lead 2.4 s to closest, 0.6 s to 1.5 m
+  on 0.75: caught 12/20, false 10 in 20 min (30 an hour), +12 real but slow; lead 2.1 s to closest, 0.3 s to 1.5 m
+  on 0.80: caught 12/20, false 8 in 20 min (24 an hour), +12 real but slow; lead 1.4 s to closest, -0.2 s to 1.5 m
+  on 0.85: caught 12/20, false 7 in 20 min (21 an hour), +12 real but slow; lead 1.1 s to closest, -0.3 s to 1.5 m
+  on 0.90: caught 10/20, false 7 in 20 min (21 an hour), +12 real but slow; lead 0.9 s to closest, -0.3 s to 1.5 m

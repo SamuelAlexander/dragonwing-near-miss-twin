@@ -1,0 +1,87 @@
+id	claim	kind	source	match	how
+# measured rows cite a file a program wrote (csv, json, log); a hand-made table is for the README, not a source. check-claims --help
+horizon	3 seconds	config	src/twin/predict.py	HORIZON, STEP = 3.0	how far ahead every track runs
+near	1.5 m	config	src/twin/predict.py	NEAR = 1.5	the distance we warn for
+on	70%	config	src/twin/predict.py	on=0.7	risk at which the warning starts
+rise	0.2 s	config	src/twin/predict.py	rise=0.2	how long the risk must hold
+reach	30 m	config	src/twin/boxes.py	REACH = 30.0	farther boxes are ignored
+feet	0.2 m	derived	-	-	example: feet hidden 0.2 m up
+camh	3 m	derived	-	-	example camera height
+feetoff	2 m	derived	-	-	0.2 m hidden / 3 m camera height x distance: 2 m too far at 28 m, 1.7 m at 25 m, 3 m at 45 m
+stop	2.2 s	derived	-	-	1.5 s reaction + 2 x braking distance / speed, Linde's 6 km/h row (2.9 to 3.2 m in all)
+dl22	419 MB	measured	results/readme_numbers.json	"419 MB"	scripts/readme_numbers.py
+dl20	381 MB	measured	results/readme_numbers.json	"381 MB"	scripts/readme_numbers.py
+train	2 hours	measured	results/readme_numbers.json	1.92 hours	scripts/readme_numbers.py
+ap_p	0.80	measured	results/dev/ap_second_board.json	"AP50": 0.803	board boxes, scenes 020 and 022
+ap_f	0.76	measured	results/dev/ap_second_board.json	"AP50": 0.756	same
+ap_t	0.77	measured	results/dev/ap_second_detector.json	"AP50": 0.7675	trained model
+ap_goal	0.85	config	configs/run2.json	the target stays 0.85	target fixed before training
+step	1/255	derived	-	-	an 8-bit output has 255 steps over the picture
+steppx	7.5 px	derived	-	-	1920 / 255
+far25	25 m	derived	-	-	example distance: one pixel is 0.125 m there at f = 1663 px and 3 m up, so 7.5 px is 0.94 m
+jit	2%	config	scripts/score_alerts.py	2 % jitter	simulated boxes
+s6a	6 of 10	measured	results/readme_numbers.json	"6 of 10"	scripts/readme_numbers.py
+s6b	3 false alarms	measured	results/dev/step6_020.log	caught 6/10, false 3	step 6 at 0.70
+tot	15 of 20	measured	results/readme_numbers.json	"15 of 20"	scripts/readme_numbers.py
+false	8 false alarms	measured	results/final/alerts.json	"false": 8	same
+mins	15 minutes	measured	results/final/alerts.json	"minutes": 15.0	same
+leadgoal	2 s	config	configs/final_test.json	"median_lead_s_at_least": 2.0	mark fixed before the run
+five	5 minutes	measured	results/final/alerts.json	"minutes": 5.0	each scene
+s18	3 of 4	measured	results/readme_numbers.json	"3 of 4"	scripts/readme_numbers.py
+s18b	0.3	measured	results/final/alerts.json	0.33	scene 018
+s18c	0.2	measured	results/final/alerts.json	0.2,	scene 018
+s18d	1.0 s	measured	results/final/alerts.json	1.0 	scene 018
+s19	6 of 6	measured	results/readme_numbers.json	"6 of 6"	scripts/readme_numbers.py
+lead	2.6 s	measured	results/final/alerts.json	"lead_to_closest_s": 2.6	median
+lead15	1.4 s	measured	results/final/alerts.json	"lead_to_1_5_m_s": 1.43	median
+tune	12 of 20	measured	results/dev/sweeps/2026-12-24_board_real021.txt	on 0.70: caught 12/20	tuning recording 021
+tunef	10 false alarms	measured	results/dev/sweeps/2026-12-24_board_real021.txt	false 10 in 20 min	same
+tunem	20 minutes	measured	results/dev/sweeps/2026-12-24_board_real021.txt	in 20 min	same
+tunel	2.4 s	measured	results/dev/sweeps/2026-12-24_board_real021.txt	lead 2.4 s to closest	same
+rule	4 fewer false alarms	derived	-	-	the rule of 24 Dec, 23:45
+g527	527 of 664	measured	results/readme_numbers.json	"527 of 664"	scripts/readme_numbers.py
+g536	536 of 664	measured	results/readme_numbers.json	"536 of 664"	scripts/readme_numbers.py
+walk	28 of the 30	measured	results/readme_numbers.json	"28 of the 30"	scripts/readme_numbers.py
+g794	79.4%	measured	results/gate4_second_board.json	"truck_share": 0.794	scripts/gate4.py
+g81	81%	measured	results/gate4_second.json	"truck_share": 0.807	same
+g788	78.8%	measured	results/gate4_second_board_badcalib.json	"truck_share": 0.788	same, the discarded export
+clip	60 seconds	derived	-	-	900 frames, every 2nd of 30 a second
+shelf	785 of 900	measured	results/readme_numbers.json	"785 of 900"	scripts/readme_numbers.py
+shelfapp	884 of 900	measured	results/readme_numbers.json	"884 of 900"	scripts/readme_numbers.py
+truckbox	147 of 900	measured	results/readme_numbers.json	"147 of 900"	scripts/readme_numbers.py
+tw	20 near misses	measured	results/final/alerts.json	"near_misses": 20	final test
+ten	10 m	derived	-	-	9.3 m at most (results/final/test_size.json), said as within 10 m
+sp	1 m	measured	results/final/test_size.json	"truck_speed_99th_percentile_mps": 1.0	scripts/test_size.py
+far20	20 m	measured	results/final/test_size.json	"person_boxes_beyond_20_m_percent": 80.4	scene 020
+g80	80%	config	configs/run2.json	truck boxed in 80 %	the pass mark, fixed before the second run
+s6on	0.7	config	src/twin/predict.py	on=0.7	the setting in use
+fps	30.0 fps	measured	results/gate3_final/speed.json	"median": 30.0	app/run_all.sh six times, scripts/speed_table.py
+t1	5.0 ms	measured	results/gate3_final/speed.json	"median": 5.0	app/run_all.sh six times, scripts/speed_table.py
+t2	2.9 ms	measured	results/gate3_final/speed.json	"median": 2.9	app/run_all.sh six times, scripts/speed_table.py
+d1	20.7 ms	measured	results/gate3_final/speed.json	"median": 20.7	app/run_all.sh six times, scripts/speed_table.py
+d2	17.6 ms	measured	results/gate3_final/speed.json	"median": 17.6	app/run_all.sh six times, scripts/speed_table.py
+b1	28.5 ms	measured	results/gate3_final/speed.json	"median": 28.5	app/run_all.sh six times, scripts/speed_table.py
+b2	22.0 ms	measured	results/gate3_final/speed.json	"median": 22.0	app/run_all.sh six times, scripts/speed_table.py
+run	40 s	measured	results/gate3_final/speed.json	40 s a run	app/run_all.sh six times, scripts/speed_table.py
+g11	1.1 m	config	scripts/readme_numbers.py	g < 1.1	chosen after the score, from the gaps
+gmiss	1.45 m	measured	results/readme_numbers.json	1.18 to 1.45 m	same
+gmiss2	1.18 m	measured	results/readme_numbers.json	1.18 to 1.45 m	same
+miss14	1.4 m	measured	results/final/test_size.json	"254.8": 1.38	scene 017 at 254.8 s, shown in images/miss.gif
+step62	25.4 m	derived	results/steps_8bit.json	"62": 25.42	distance of the floor at line 62 x 7.53 px, camera 0016 of scene 020, scripts/stills.py
+step63	24.5 m	derived	results/steps_8bit.json	"63": 24.48	distance of the floor at line 63 x 7.53 px, camera 0016 of scene 020, scripts/stills.py
+step64	23.6 m	derived	results/steps_8bit.json	"64": 23.6	distance of the floor at line 64 x 7.53 px, camera 0016 of scene 020, scripts/stills.py
+dltruth	2.6 GB	measured	results/readme_numbers.json	"2.6 GB"	scripts/readme_numbers.py --sizes
+disk	4 GB	derived	-	-	1.6 GB for the clean clone of steps 1, 5 and 6 with its data and caches (measured on 25 Dec 2026), 2.3 GB more truth in step 2, rounded up
+disk3	1 GB	derived	-	-	the export's environment with PyTorch, about 850 MB on the Mac, rounded up
+staged25	2.5 s	derived	results/staged_corner/live.txt	"seconds": 2.5	staged scene, simulated boxes: warning at 1.62 s, closest moment at 4.12 s (results/dev/s1_layout_timing.txt); scripts/staged_boxes.py, live_check.sh
+own01	0.1 m	derived	scripts/explain.py	sure to {sd(P):.1f} m	the app's own estimate on that frame, printed in images/floor.gif by scripts/floor_clip.sh
+floor25	0.25 m	measured	results/final/alerts.json	0.25,	scenes, Warehouse_019, floor_error_m, person: median
+feet28	28 m	derived	-	-	0.2 m hidden under a camera 3 m up: distance x 0.2 / (3 - 0.2) = 2 m at 28 m
+lost25	25%	measured	results/gate2_second.json	"missed_share": 0.248	forklifts within 25 m without a track, scene 020, trained model's boxes; scripts/gate2.py
+lost36	36%	measured	results/gate2_second_board.json	"missed_share": 0.364	the same with the board's boxes
+diff12	12 different near misses	measured	results/dev/distinct_021.log	12 different near misses	scripts/distinct_events.py
+second6	6 of 30	measured	results/staged_corner/threshold.txt	6700 30 draws: alerts in 30 median 1.52 range 1.17 2.08 second alerts 6	staged scene, simulated boxes, truck boxed only from 6,700 visible pixels; none of 30 at 2,000
+px2000	2,000 pixels	config	scripts/staged_boxes.py	FEWEST = {"forklift": 2000}	visible truck pixels from which the simulated detector boxes it
+px6700	6,700 pixels	config	results/staged_corner/threshold.txt	6700 30 draws	a setting tried on simulated boxes: the stricter value of the same rule
+missed5	5 of 20	derived	-	-	20 near misses less the 15 caught, results/final/alerts.json
+gap05	0.5 m	derived	results/dev/s1_layout_timing.txt	closest 0.49 m from 4.12 s	staged scene, simulated boxes: 0.49 m, rounded; on screen in the hero clip and the launch video

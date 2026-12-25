@@ -1,0 +1,2 @@
+ready
+1200 steps at 30.0 a second, 0 without all cameras, 0 datagrams too late; 3D view 30.0 fps; ms: tracking and prediction 2.9 (p90 3.2), drawing 17.7 (p90 23.9), from boxes to picture 22.1 (p90 28.2); 0 alerts; 0 of 4796 camera pictures missing

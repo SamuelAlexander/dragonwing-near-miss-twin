@@ -1,0 +1,70 @@
+{
+ "weights": "ema.pth",
+ "groups": {
+  "020+022": {
+   "pictures": 604,
+   "person": {
+    "AP50": 0.7978,
+    "AP": 0.5777,
+    "recall50": 0.8347
+   },
+   "forklift": {
+    "AP50": 0.7862,
+    "AP": 0.4637,
+    "recall50": 0.837
+   }
+  },
+  "020": {
+   "pictures": 480,
+   "person": {
+    "AP50": 0.7795,
+    "AP": 0.5501,
+    "recall50": 0.8209
+   },
+   "forklift": {
+    "AP50": 0.7862,
+    "AP": 0.4671,
+    "recall50": 0.8374
+   }
+  },
+  "021, the same recording rendered again": {
+   "pictures": 480,
+   "person": {
+    "AP50": 0.6277,
+    "AP": 0.4317,
+    "recall50": 0.7007
+   },
+   "forklift": {
+    "AP50": 0.4836,
+    "AP": 0.2907,
+    "recall50": 0.6178
+   }
+  },
+  "022": {
+   "pictures": 124,
+   "person": {
+    "AP50": 0.9368,
+    "AP": 0.7837,
+    "recall50": 0.9404
+   },
+   "forklift": {
+    "AP50": 0.7525,
+    "AP": 0.2515,
+    "recall50": 0.75
+   }
+  },
+  "all three, as in the training log": {
+   "pictures": 1084,
+   "person": {
+    "AP50": 0.72,
+    "AP": 0.5103,
+    "recall50": 0.7721
+   },
+   "forklift": {
+    "AP50": 0.6374,
+    "AP": 0.3759,
+    "recall50": 0.7248
+   }
+  }
+ }
+}

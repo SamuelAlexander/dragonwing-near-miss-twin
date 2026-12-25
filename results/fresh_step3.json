@@ -1,0 +1,10 @@
+{
+ "what": "Step 3 of the README, run in a fresh clone on 25 Dec 2026: install lines, export check, AI Hub compile with --submit. Input: our trained weights and our 186 calibration pictures, which are not in the repo.",
+ "model_sha256": "10d239509138a1b958cf95e12079f1b8c2efaf190b603dd02ce160a03278fcb5",
+ "same_file_as": "models/twin_s960/model.tflite",
+ "aihub_jobs": [
+  "j5mrxoj7g",
+  "jgn2vojjg",
+  "jprk3ozk5"
+ ]
+}

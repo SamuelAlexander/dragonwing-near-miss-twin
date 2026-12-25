@@ -1,0 +1,15 @@
+Forklift  bottom centre, every box         n  13050  median 0.68 m  p90 2.27  under 0.5 m 31%
+Forklift  bottom centre, trusted           n   8943  median 0.68 m  p90 1.36  under 0.5 m 30%
+Forklift  located with heading, trusted    n   8940  median 0.45 m  p90 1.94  under 0.5 m 56%
+Forklift  located, every box               n  13050  median 0.39 m  p90 1.73  under 0.5 m 62%
+Forklift  located, trusted                 n   8943  median 0.35 m  p90 1.73  under 0.5 m 66%
+Forklift  located, untrusted               n   4107  median 0.47 m  p90 1.72  under 0.5 m 53%
+Forklift  within 2 sigma, trusted          n   8943  82%
+Forklift  within 2 sigma, untrusted        n   4107  93%
+Person    bottom centre, every box         n 101937  median 0.24 m  p90 2.29  under 0.5 m 77%
+Person    bottom centre, trusted           n  83948  median 0.21 m  p90 0.64  under 0.5 m 86%
+Person    located, every box               n 101937  median 0.20 m  p90 1.56  under 0.5 m 79%
+Person    located, trusted                 n  83948  median 0.17 m  p90 0.67  under 0.5 m 86%
+Person    located, untrusted               n  17989  median 0.58 m  p90 4.08  under 0.5 m 47%
+Person    within 2 sigma, trusted          n  83948  88%
+Person    within 2 sigma, untrusted        n  17989  80%

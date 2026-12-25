@@ -1,0 +1,92 @@
+{
+ "name": "Warehouse_022",
+ "note": "Footprints x0, y0, x1, y1 in metres, read off map.png; corners and height checked against Camera_0002 and Camera_0003 (results/look/022_racks_check.jpg)",
+ "floor": [
+  -99.6,
+  -99.6,
+  -30.4,
+  -60.2
+ ],
+ "blocks": [
+  {
+   "name": "rack W1",
+   "rect": [
+    -85.55,
+    -74.22,
+    -65.07,
+    -72.2
+   ],
+   "height": 6.0
+  },
+  {
+   "name": "rack E1",
+   "rect": [
+    -59.27,
+    -74.22,
+    -42.95,
+    -72.2
+   ],
+   "height": 6.0
+  },
+  {
+   "name": "rack W2",
+   "rect": [
+    -85.55,
+    -80.93,
+    -65.07,
+    -78.92
+   ],
+   "height": 6.0
+  },
+  {
+   "name": "rack E2",
+   "rect": [
+    -59.27,
+    -80.93,
+    -42.95,
+    -78.92
+   ],
+   "height": 6.0
+  },
+  {
+   "name": "rack W3",
+   "rect": [
+    -85.55,
+    -87.57,
+    -65.07,
+    -85.57
+   ],
+   "height": 6.0
+  },
+  {
+   "name": "rack E3",
+   "rect": [
+    -59.27,
+    -87.57,
+    -42.95,
+    -85.57
+   ],
+   "height": 6.0
+  },
+  {
+   "name": "rack W4",
+   "rect": [
+    -85.55,
+    -94.12,
+    -65.07,
+    -92.1
+   ],
+   "height": 6.0
+  },
+  {
+   "name": "rack E4",
+   "rect": [
+    -59.27,
+    -94.12,
+    -42.95,
+    -92.1
+   ],
+   "height": 6.0
+  }
+ ]
+}

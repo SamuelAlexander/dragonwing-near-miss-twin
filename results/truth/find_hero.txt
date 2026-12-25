@@ -1,0 +1,6 @@
+Warehouse_000: 65 near misses, driver blind until 2 s before in 0, with two and two cameras 0
+Warehouse_002: 60 near misses, driver blind until 2 s before in 0, with two and two cameras 0
+Warehouse_004: 71 near misses, driver blind until 2 s before in 0, with two and two cameras 0
+Warehouse_006: 40 near misses, driver blind until 2 s before in 0, with two and two cameras 0
+Warehouse_020: 63 near misses, driver blind until 2 s before in 0, with two and two cameras 0
+Warehouse_022: 0 near misses, driver blind until 2 s before in 0, with two and two cameras 0

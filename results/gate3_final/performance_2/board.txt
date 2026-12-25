@@ -1,0 +1,16 @@
+SoC before: 49700, governor performance
+top - 17:10:19 up 14:26,  2 users,  load average: 0.77, 1.20, 1.74
+Tasks: 476 total,   2 running, 474 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  8.8 us,  3.3 sy,  0.0 ni, 84.6 id,  0.0 wa,  0.0 hi,  0.0 si,  3.3 st 
+MiB Mem :  35197.6 total,  10901.5 free,   4527.8 used,  20287.8 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.  30669.8 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+ 191009 ubuntu    20   0 1999116 236880 139940 R  45.5   0.7   0:08.67 python
+ 191100 root      20   0 3745188 421728 230548 S  18.2   1.2   0:05.09 python3
+ 191101 root      20   0 3745564 420220 230504 S  18.2   1.2   0:05.08 python3
+ 191222 ubuntu    20   0    9204   5032   2936 R   9.1   0.0   0:00.02 top
+      1 root      20   0   25452  16108   9040 S   0.0   0.0   0:59.67 systemd
+      2 root      20   0       0      0      0 S   0.0   0.0   0:00.21 kthreadd
+      3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_wo+
+SoC after: 50100

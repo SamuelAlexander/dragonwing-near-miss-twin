@@ -1,0 +1,4 @@
+Warehouse_022: 309 s, 1 forklifts, 24 people; forklift seconds moving and seen by a camera 46, top speed 1.3 m/s; encounters 3, gap under 1 m 0, crossing with PET under 3 s 0
+{'scene': 'Warehouse_022', 'forklift': 2077, 'person': 703, 'frame': 8452, 't': 281.7, 'gap': 2.55, 'pet': nan, 'v_truck': 1.25, 'v_person': 0.79, 'angle': 153, 'truck_cams': 1, 'person_cams': 1, 'x': -89.2, 'y': -82.7}
+{'scene': 'Warehouse_022', 'forklift': 2077, 'person': 3, 'frame': 9146, 't': 304.9, 'gap': 2.78, 'pet': nan, 'v_truck': 1.25, 'v_person': nan, 'angle': '', 'truck_cams': 1, 'person_cams': 1, 'x': -89.4, 'y': -80.6}
+{'scene': 'Warehouse_022', 'forklift': 2077, 'person': 2071, 'frame': 3179, 't': 106.0, 'gap': 2.87, 'pet': nan, 'v_truck': 0.8, 'v_person': 1.92, 'angle': 143, 'truck_cams': 1, 'person_cams': 1, 'x': -90.2, 'y': -83.3}

@@ -1,0 +1,16 @@
+SoC before: 45400, governor schedutil
+top - 08:04:30 up 53 min,  2 users,  load average: 1.39, 0.35, 0.86
+Tasks: 465 total,   2 running, 463 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 18.8 us, 10.9 sy,  0.0 ni, 66.3 id,  1.0 wa,  0.0 hi,  0.0 si,  3.0 st 
+MiB Mem :  35197.7 total,  26908.1 free,   4063.4 used,   4201.5 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.  31134.3 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+  14245 ubuntu    20   0 2081664 246220 140256 R  75.0   0.7   0:14.44 python
+  14313 ubuntu    20   0  786228  65600  43476 S  75.0   0.2   0:10.10 gst-lau+
+  14379 root      20   0 3966968 436188 233308 S  33.3   1.2   0:06.42 python3
+  14378 root      20   0 3966344 436936 233320 S  25.0   1.2   0:06.53 python3
+  14531 ubuntu    20   0    9204   5020   2936 R  16.7   0.0   0:00.03 top
+    308 root     -51   0       0      0      0 S   8.3   0.0   0:01.51 irq/271+
+      1 root      20   0   25456  16116   9040 S   0.0   0.0   0:10.00 systemd
+SoC after: 46800

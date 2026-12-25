@@ -1,0 +1,13 @@
+{
+ "what": "Second and last training run of the detector, written down before it starts (24 Dec 2026)",
+ "rendered_scenes": {"train": ["000 to 007", "010 to 016"], "pictures": 44600, "left_out": "008, 009, 017, 018, 019 (one hall, the final alert test); 020, 021, 022 (validation)"},
+ "real_photos": {"list": "train/PHOTOS.md", "pictures": 934, "shown_an_epoch": 6376, "sources": "LOCO 733, a factory camera 159, Wikimedia Commons 35, Open Images 7"},
+ "also": "COCO 2017 validation photos of people, three times each",
+ "settings": "train/exp.py, train/look.py; 5 epochs, the last 2 without mosaic, batch 24; weights = the average after epoch 5",
+ "judged_on": {
+  "gate_4": "scripts/gate4.py with configs/gate4_marks.json: truck boxed in 80 % of its frames over four cameras and 60 % in each, 90 % of the walkers, a false truck in at most 2 % of any camera's frames",
+  "gate_2": "scripts/gate2.py on scene 020: median floor error under 0.5 m",
+  "ap50": "scenes 020 and 022 together, beside the first detector's 0.80 (person) and 0.79 (forklift); the target stays 0.85"
+ },
+ "then": "if gate 4 fails again there is no third run"
+}

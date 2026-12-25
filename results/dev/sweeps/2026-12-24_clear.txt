@@ -1,0 +1,50 @@
+#### dev
+== as is
+   [('5.9%', '7.0%'), ('11.6%', '8.7%'), ('7.3%', '2.9%'), ('9.8%', '11.1%')] id changes 395 
+  at 0.7 false {'passed at 1.5 to 2.5 m': 13, 'ghost person': 7, 'ghost forklift': 5, 'wrong path': 3, 'truck standing still': 2}
+  on 0.70: caught 83/102, false 30 in 20 min (90 an hour), +34 lead 2.4 s to closest, 0.8 s to 1.5 m
+  on 0.80: caught 79/102, false 19 in 20 min (57 an hour), +31 lead 2.0 s to closest, 0.4 s to 1.5 m
+  on 0.90: caught 67/102, false 13 in 20 min (39 an hour), +34 lead 1.3 s to closest, -0.1 s to 1.5 m
+== tracker.CLEAR={"person":1.5,"forklift":2.5}
+   [('5.9%', '6.7%'), ('11.6%', '8.7%'), ('7.3%', '2.6%'), ('9.8%', '10.9%')] id changes 395 
+  at 0.7 false {'passed at 1.5 to 2.5 m': 13, 'ghost person': 6, 'ghost forklift': 6, 'wrong path': 3, 'truck standing still': 2}
+  on 0.70: caught 83/102, false 30 in 20 min (90 an hour), +34 lead 2.4 s to closest, 0.8 s to 1.5 m
+  on 0.80: caught 79/102, false 18 in 20 min (54 an hour), +31 lead 2.0 s to closest, 0.4 s to 1.5 m
+  on 0.90: caught 67/102, false 12 in 20 min (36 an hour), +34 lead 1.3 s to closest, -0.1 s to 1.5 m
+== tracker.CLEAR={"person":1.5,"forklift":3.0}
+   [('5.9%', '6.4%'), ('11.6%', '8.6%'), ('7.3%', '2.4%'), ('9.8%', '10.6%')] id changes 395 
+  at 0.7 false {'passed at 1.5 to 2.5 m': 13, 'ghost person': 6, 'ghost forklift': 6, 'wrong path': 3, 'truck standing still': 2}
+  on 0.70: caught 83/102, false 30 in 20 min (90 an hour), +34 lead 2.4 s to closest, 0.8 s to 1.5 m
+  on 0.80: caught 79/102, false 18 in 20 min (54 an hour), +31 lead 2.0 s to closest, 0.4 s to 1.5 m
+  on 0.90: caught 67/102, false 12 in 20 min (36 an hour), +34 lead 1.3 s to closest, -0.1 s to 1.5 m
+== tracker.CLEAR={"person":1.5,"forklift":3.5}
+   [('5.9%', '6.5%'), ('11.6%', '8.7%'), ('7.3%', '2.4%'), ('9.8%', '10.5%')] id changes 395 
+  at 0.7 false {'passed at 1.5 to 2.5 m': 13, 'ghost person': 6, 'ghost forklift': 6, 'wrong path': 3, 'truck standing still': 2}
+  on 0.70: caught 83/102, false 30 in 20 min (90 an hour), +35 lead 2.4 s to closest, 0.8 s to 1.5 m
+  on 0.80: caught 79/102, false 18 in 20 min (54 an hour), +32 lead 2.0 s to closest, 0.4 s to 1.5 m
+  on 0.90: caught 67/102, false 12 in 20 min (36 an hour), +35 lead 1.3 s to closest, -0.1 s to 1.5 m
+#### v021
+== as is
+   [('10.1%', '9.6%'), ('9.7%', '21.2%'), ('6.5%', '2.5%'), ('9.7%', '2.1%')] id changes 313 
+  at 0.7 false {'ghost forklift': 6, 'truck standing still': 5, 'passed at 1.5 to 2.5 m': 3, 'ghost person': 1}
+  on 0.70: caught 12/20, false 13 in 20 min (39 an hour), +12 lead 2.9 s to closest, 0.3 s to 1.5 m
+  on 0.80: caught 12/20, false 11 in 20 min (33 an hour), +11 lead 1.8 s to closest, -0.4 s to 1.5 m
+  on 0.90: caught 11/20, false 10 in 20 min (30 an hour), +10 lead 0.9 s to closest, -0.5 s to 1.5 m
+== tracker.CLEAR={"person":1.5,"forklift":2.5}
+   [('10.1%', '9.6%'), ('9.7%', '21.2%'), ('6.5%', '2.6%'), ('9.7%', '2.1%')] id changes 312 
+  at 0.7 false {'ghost forklift': 6, 'truck standing still': 5, 'passed at 1.5 to 2.5 m': 3, 'ghost person': 1}
+  on 0.70: caught 12/20, false 13 in 20 min (39 an hour), +12 lead 2.9 s to closest, 0.3 s to 1.5 m
+  on 0.80: caught 12/20, false 11 in 20 min (33 an hour), +11 lead 1.8 s to closest, -0.4 s to 1.5 m
+  on 0.90: caught 11/20, false 10 in 20 min (30 an hour), +10 lead 0.9 s to closest, -0.5 s to 1.5 m
+== tracker.CLEAR={"person":1.5,"forklift":3.0}
+   [('10.1%', '9.6%'), ('9.7%', '21.2%'), ('6.4%', '2.5%'), ('9.7%', '2.1%')] id changes 312 
+  at 0.7 false {'ghost forklift': 6, 'truck standing still': 5, 'passed at 1.5 to 2.5 m': 3, 'ghost person': 1}
+  on 0.70: caught 12/20, false 13 in 20 min (39 an hour), +12 lead 2.9 s to closest, 0.3 s to 1.5 m
+  on 0.80: caught 12/20, false 11 in 20 min (33 an hour), +11 lead 1.8 s to closest, -0.4 s to 1.5 m
+  on 0.90: caught 11/20, false 10 in 20 min (30 an hour), +10 lead 0.9 s to closest, -0.5 s to 1.5 m
+== tracker.CLEAR={"person":1.5,"forklift":3.5}
+   [('10.1%', '9.6%'), ('9.7%', '21.2%'), ('6.4%', '2.5%'), ('9.7%', '2.1%')] id changes 312 
+  at 0.7 false {'ghost forklift': 6, 'truck standing still': 5, 'passed at 1.5 to 2.5 m': 3, 'ghost person': 1}
+  on 0.70: caught 12/20, false 13 in 20 min (39 an hour), +12 lead 2.9 s to closest, 0.3 s to 1.5 m
+  on 0.80: caught 12/20, false 11 in 20 min (33 an hour), +11 lead 1.8 s to closest, -0.4 s to 1.5 m
+  on 0.90: caught 11/20, false 10 in 20 min (30 an hour), +10 lead 0.9 s to closest, -0.5 s to 1.5 m

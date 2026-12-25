@@ -1,0 +1,8 @@
+camera 1 truck pixels at 0, 1, 1.6, 2.5, 3.5, 4.1 s [10462, 12863, 14771, 18680, 24710, 29701]
+camera 2 truck pixels at 0, 1, 1.6, 2.5, 3.5, 4.1 s [7191, 8625, 9601, 11511, 14319, 16479]
+camera 3 truck pixels at 0, 1, 1.6, 2.5, 3.5, 4.1 s [0, 0, 0, 32, 23921, 43514]
+camera 4 truck pixels at 0, 1, 1.6, 2.5, 3.5, 4.1 s [0, 0, 21, 341, 9843, 16248]
+2000 seed 0: both on the floor from 0.17 | sight open from 2.62 | alerts [(1.62, 2.5, True)]
+2000 30 draws: alerts in 30 median 1.58 range 1.17 2.0 second alerts 0
+6700 seed 0: both on the floor from 0.12 | sight open from 2.67 | alerts [(1.62, 2.6, True)]
+6700 30 draws: alerts in 30 median 1.52 range 1.17 2.08 second alerts 6

@@ -1,0 +1,4 @@
+camera 0 core 0: 900 frames, 30.0 fps, 5.4 boxes a frame, 0 not delivered
+camera 1 core 0: 900 frames, 30.0 fps, 5.3 boxes a frame, 0 not delivered
+camera 2 core 1: 900 frames, 30.0 fps, 5.6 boxes a frame, 0 not delivered
+camera 3 core 1: 900 frames, 30.0 fps, 5.5 boxes a frame, 0 not delivered

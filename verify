@@ -1,0 +1,14 @@
+#!/bin/bash
+# ./verify: the project's own pass/fail check, on this computer. The board's part is app/run_all.sh (evidence in results/gate3).
+set -u; cd "$(dirname "$0")"; T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; bad=0
+SCENE=$(ls -d ~/Datasets/smartspaces-2026/*/Warehouse_022)
+.venv/bin/python -m pytest -q tests > "$T/tests" 2>&1 & A=$!
+scripts/live_check.sh staged --staged > "$T/staged" 2>&1 & B=$!
+scripts/live_check.sh truth --truth "$SCENE" --count 360 --videos "$SCENE"/videos/Camera_000{0,1,2,3}.mp4 > "$T/truth" 2>&1 & C=$!
+wait $A || bad=1; wait $B || bad=1; wait $C || bad=1; tail -3 "$T/tests"; tail -3 "$T/staged"; tail -2 "$T/truth"
+say() { echo "FAIL: $1"; bad=1; }
+grep -q '; 1 alerts' "$T/staged" && grep -q 'MQTT: 1 alerts' "$T/staged" || say "the staged near miss must give one alert, on the screen and over MQTT"
+grep -q '; 0 alerts' "$T/truth" || say "the quiet scene must give no alert"
+check-claims . || bad=1
+if [ -f README.md ]; then check-prose README.md || bad=1; check-brand --strict images media || bad=1; else say "no README yet"; fi
+exit $bad

@@ -1,0 +1,17 @@
+# runs/timing_try.py <threshold> <person age> <truck age> <STICKY>, 20 draws, 24 Dec 2026: the staged clip's alert must come before 2.29 s
+== tt_0.7_0.5_0.7_10
+views 1423, 0% of boxes missed: alert in 20/20, median 1.17 s (0.88 to 2.17), 2.96 s before the closest; about the worker 20, driver blind to them 20, a second alert 0
+views 1423, 15% of boxes missed: alert in 20/20, median 1.50 s (0.88 to 2.00), 2.62 s before the closest; about the worker 20, driver blind to them 20, a second alert 0
+views 1423, 30% of boxes missed: alert in 20/20, median 1.44 s (0.92 to 2.17), 2.69 s before the closest; about the worker 20, driver blind to them 20, a second alert 0
+== tt_0.7_0.8_1.0_5
+views 1423, 0% of boxes missed: alert in 20/20, median 1.44 s (1.17 to 2.17), 2.69 s before the closest; about the worker 20, driver blind to them 20, a second alert 0
+views 1423, 15% of boxes missed: alert in 20/20, median 1.54 s (1.21 to 2.00), 2.58 s before the closest; about the worker 20, driver blind to them 20, a second alert 0
+views 1423, 30% of boxes missed: alert in 20/20, median 1.48 s (1.17 to 2.17), 2.65 s before the closest; about the worker 20, driver blind to them 20, a second alert 0
+== tt_0.8_0.5_0.7_10
+views 1423, 0% of boxes missed: alert in 20/20, median 2.15 s (2.00 to 2.46), 1.98 s before the closest; about the worker 20, driver blind to them 20, a second alert 0
+views 1423, 15% of boxes missed: alert in 20/20, median 2.33 s (1.96 to 2.54), 1.79 s before the closest; about the worker 20, driver blind to them 20, a second alert 0
+views 1423, 30% of boxes missed: alert in 20/20, median 2.17 s (2.00 to 2.54), 1.96 s before the closest; about the worker 20, driver blind to them 20, a second alert 0
+== tt_0.8_0.8_1.0_5
+views 1423, 0% of boxes missed: alert in 20/20, median 2.15 s (2.00 to 2.46), 1.98 s before the closest; about the worker 20, driver blind to them 20, a second alert 0
+views 1423, 15% of boxes missed: alert in 20/20, median 2.33 s (1.96 to 2.54), 1.79 s before the closest; about the worker 20, driver blind to them 20, a second alert 0
+views 1423, 30% of boxes missed: alert in 20/20, median 2.17 s (2.00 to 2.54), 1.96 s before the closest; about the worker 20, driver blind to them 20, a second alert 0

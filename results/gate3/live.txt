@@ -1,0 +1,4 @@
+ready
+NEAR MISS AHEAD {"t": 16.17, "person": 7, "forklift": 12, "risk": 1.0, "seconds": 0.0, "gap": 0.42, "where": [-58.93, -86.96], "blind": true}
+NEAR MISS AHEAD {"t": 26.33, "person": 19, "forklift": 13, "risk": 0.95, "seconds": 1.5, "gap": -0.25, "where": [-59.17, -80.36], "blind": true}
+1200 steps at 30.0 a second, 0 without all cameras, 0 datagrams too late; 3D view 30.0 fps; ms: tracking and prediction 6.5 (p90 7.9), drawing 21.2 (p90 26.3), from boxes to picture 31.5 (p90 42.5); 2 alerts

@@ -1,0 +1,9 @@
+Warehouse_002 01,02,04,13 simulated boxes; error median/p90 {'person': [0.162, 0.934], 'forklift': [0.404, 1.161]} ghost share 0.1 id changes 112 over 384 tracks; 5.04 ms a step
+  on 0.30: caught 20/27, false 47 (+12 real but slow or half hidden) in 5 min, lead to closest 3.4 s, to 1.5 m 2.6 s
+  on 0.40: caught 21/27, false 33 (+12 real but slow or half hidden) in 5 min, lead to closest 3.2 s, to 1.5 m 1.8 s
+  on 0.50: caught 23/27, false 24 (+11 real but slow or half hidden) in 5 min, lead to closest 3.2 s, to 1.5 m 1.6 s
+  on 0.60: caught 21/27, false 14 (+9 real but slow or half hidden) in 5 min, lead to closest 2.6 s, to 1.5 m 1.4 s
+  on 0.70: caught 19/27, false 11 (+9 real but slow or half hidden) in 5 min, lead to closest 2.5 s, to 1.5 m 1.2 s
+  on 0.80: caught 17/27, false 7 (+10 real but slow or half hidden) in 5 min, lead to closest 1.6 s, to 1.5 m 0.1 s
+  on 0.90: caught 15/27, false 6 (+10 real but slow or half hidden) in 5 min, lead to closest 0.9 s, to 1.5 m -0.2 s
+  on 0.95: caught 14/27, false 5 (+10 real but slow or half hidden) in 5 min, lead to closest 0.8 s, to 1.5 m -0.4 s

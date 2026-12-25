@@ -1,0 +1,107 @@
+{
+ "what": "4 x 1080p30 files at camera speed, detection on every frame on both NPU cores (htp_performance_mode 1), 3D view 1920 x 1080 off screen, 40 s a run",
+ "model": "10d239509138a1b958cf95e12079f1b8c2efaf190b603dd02ce160a03278fcb5",
+ "idle": "idle since the last job: 47200 m\u00b0C, load 0.02 1.37 1.91, Thu Dec 24 17:07:05 UTC 2026",
+ "runs": {
+  "schedutil": {
+   "camera fps": {
+    "median": 30.0,
+    "min": 30.0,
+    "max": 30.0,
+    "n": 12
+   },
+   "3D view fps": {
+    "median": 30.0,
+    "min": 30.0,
+    "max": 30.0,
+    "n": 3
+   },
+   "tracking and prediction ms": {
+    "median": 5.0,
+    "min": 5.0,
+    "max": 5.0,
+    "n": 3
+   },
+   "drawing ms": {
+    "median": 20.7,
+    "min": 20.6,
+    "max": 20.7,
+    "n": 3
+   },
+   "boxes to picture ms": {
+    "median": 28.5,
+    "min": 28.3,
+    "max": 28.5,
+    "n": 3
+   },
+   "boxes to picture p90 ms": {
+    "median": 33.3,
+    "min": 33.2,
+    "max": 33.3,
+    "n": 3
+   },
+   "pictures missing": {
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "steps without all cameras": {
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   }
+  },
+  "performance": {
+   "camera fps": {
+    "median": 30.0,
+    "min": 30.0,
+    "max": 30.0,
+    "n": 12
+   },
+   "3D view fps": {
+    "median": 30.0,
+    "min": 30.0,
+    "max": 30.0,
+    "n": 3
+   },
+   "tracking and prediction ms": {
+    "median": 2.9,
+    "min": 2.8,
+    "max": 2.9,
+    "n": 3
+   },
+   "drawing ms": {
+    "median": 17.6,
+    "min": 17.6,
+    "max": 17.7,
+    "n": 3
+   },
+   "boxes to picture ms": {
+    "median": 22.0,
+    "min": 21.9,
+    "max": 22.1,
+    "n": 3
+   },
+   "boxes to picture p90 ms": {
+    "median": 28.2,
+    "min": 27.8,
+    "max": 28.2,
+    "n": 3
+   },
+   "pictures missing": {
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "steps without all cameras": {
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   }
+  }
+ }
+}

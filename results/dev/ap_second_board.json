@@ -1,0 +1,49 @@
+{
+ "boxes": "runs/dets_board_all",
+ "groups": {
+  "020+022": {
+   "pictures": 604,
+   "person": {
+    "AP50": 0.803,
+    "recall50": 0.841
+   },
+   "forklift": {
+    "AP50": 0.756,
+    "recall50": 0.8168
+   }
+  },
+  "020": {
+   "pictures": 480,
+   "person": {
+    "AP50": 0.7816,
+    "recall50": 0.8284
+   },
+   "forklift": {
+    "AP50": 0.7557,
+    "recall50": 0.8171
+   }
+  },
+  "021, the same recording rendered again": {
+   "pictures": 480,
+   "person": {
+    "AP50": 0.6313,
+    "recall50": 0.7052
+   },
+   "forklift": {
+    "AP50": 0.5085,
+    "recall50": 0.6236
+   }
+  },
+  "022": {
+   "pictures": 124,
+   "person": {
+    "AP50": 0.9305,
+    "recall50": 0.9381
+   },
+   "forklift": {
+    "AP50": 0.7525,
+    "recall50": 0.75
+   }
+  }
+ }
+}

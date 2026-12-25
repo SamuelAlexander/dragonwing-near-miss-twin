@@ -1,0 +1,33 @@
+Warehouse_000: 1 set(s); drivers {}; near misses 17 over the sets, 17 distinct, by 15 pairs; seconds [20.2, 29.5, 71.4, 82.5, 84.1, 99.6, 110.8, 118.2, 125.2, 127.2, 132.6, 134.7, 149.8, 223.6, 270.2, 292.1, 297.1]
+   person boxes by metres: 0-5: 117 (0%)  5-10: 780 (2%)  10-15: 1986 (5%)  15-20: 2643 (7%)  20-25: 3242 (8%)  25-30: 3829 (10%)  30-40: 7867 (20%)  40-60: 11768 (30%)  60-999: 7276 (18%)
+   nearest camera to the person 2 s before a near miss, metres: [11.2, 16.3, 16.8, 17.2, 18.4, 21.3, 21.5, 22.9, 23.1, 23.2, 24.8, 25.2, 26.4, 27.1, 27.2, 28.6, 29.7]
+Warehouse_002: 1 set(s); drivers {}; near misses 27 over the sets, 27 distinct, by 18 pairs; seconds [9.1, 20.2, 29.2, 42.7, 44.4, 60.6, 84.1, 86.3, 98.8, 102.6, 104.1, 117.0, 133.7, 138.7, 167.2, 167.7, 171.7, 181.9, 189.8, 217.0, 228.8, 237.6, 238.1, 247.6, 261.5, 272.1, 288.8]
+   person boxes by metres: 0-5: 317 (1%)  5-10: 1133 (3%)  10-15: 2588 (7%)  15-20: 2233 (6%)  20-25: 2876 (8%)  25-30: 2561 (7%)  30-40: 5786 (16%)  40-60: 11926 (32%)  60-999: 7816 (21%)
+   nearest camera to the person 2 s before a near miss, metres: [8.5, 9.1, 9.1, 9.3, 9.6, 9.8, 10.7, 11.0, 11.2, 13.1, 15.9, 17.1, 17.1, 17.5, 17.8, 18.6, 19.5, 20.1, 21.1, 21.5, 22.8, 23.4, 23.9, 24.2, 26.2, 26.3, 27.5]
+Warehouse_004: 1 set(s); drivers {}; near misses 30 over the sets, 30 distinct, by 24 pairs; seconds [20.2, 22.5, 28.2, 36.6, 70.3, 82.6, 100.6, 110.2, 118.5, 119.2, 129.6, 131.6, 138.8, 143.7, 163.1, 163.4, 167.9, 189.3, 190.4, 219.6, 219.8, 223.1, 239.3, 249.6, 264.0, 287.0, 289.3, 295.4, 295.5, 296.0]
+   person boxes by metres: 0-5: 85 (0%)  5-10: 1170 (4%)  10-15: 2433 (9%)  15-20: 3000 (12%)  20-25: 2668 (10%)  25-30: 3478 (13%)  30-40: 5820 (22%)  40-60: 5268 (20%)  60-999: 2112 (8%)
+   nearest camera to the person 2 s before a near miss, metres: [8.2, 10.8, 10.8, 13.0, 13.1, 13.4, 13.6, 13.6, 14.0, 14.0, 14.1, 14.1, 14.8, 16.0, 16.2, 16.6, 16.9, 18.0, 18.3, 19.1, 20.6, 21.1, 23.2, 24.1, 24.8, 26.9, 27.6, 28.3, 30.2, 31.2]
+Warehouse_006: 1 set(s); drivers {}; near misses 28 over the sets, 28 distinct, by 18 pairs; seconds [9.1, 29.3, 43.1, 60.6, 62.7, 67.6, 92.8, 96.1, 99.6, 105.8, 124.2, 124.4, 143.9, 146.9, 162.3, 165.3, 167.6, 169.7, 179.5, 192.0, 230.2, 243.1, 244.8, 256.6, 258.4, 290.2, 290.3, 293.8]
+   person boxes by metres: 0-5: 181 (1%)  5-10: 1181 (7%)  10-15: 1855 (11%)  15-20: 1849 (11%)  20-25: 2258 (14%)  25-30: 1691 (10%)  30-40: 4123 (25%)  40-60: 3360 (20%)  60-999: 65 (0%)
+   nearest camera to the person 2 s before a near miss, metres: [5.1, 6.6, 7.2, 7.5, 7.7, 8.6, 11.1, 11.5, 12.8, 13.0, 13.0, 13.0, 13.6, 13.8, 13.8, 15.3, 16.1, 16.1, 16.6, 16.8, 17.4, 18.6, 19.1, 21.4, 24.5, 27.3, 29.3, 46.0]
+Warehouse_020: 4 set(s); drivers {}; near misses 20 over the sets, 12 distinct, by 11 pairs; seconds [47.2, 56.8, 61.8, 106.8, 108.3, 132.4, 139.8, 201.5, 205.1, 209.0, 219.8, 259.9]
+   person boxes by metres: 0-5: 1565 (2%)  5-10: 7240 (7%)  10-15: 6759 (7%)  15-20: 6187 (6%)  20-25: 7210 (7%)  25-30: 7703 (8%)  30-40: 15764 (16%)  40-60: 29739 (30%)  60-999: 18228 (18%)
+   nearest camera to the person 2 s before a near miss, metres: [3.0, 6.3, 6.6, 7.6, 9.2, 10.0, 16.4, 17.4, 18.2, 25.5, 26.6, 27.8]
+Warehouse_017: 1 set(s); drivers {4: (3, 1.0)}; near misses 10 over the sets, 10 distinct, by 1 pairs; seconds [16.6, 48.3, 77.9, 107.6, 137.4, 166.7, 196.1, 224.9, 254.8, 284.1]
+   person boxes by metres: 0-5: 1330 (60%)  5-10: 889 (40%)
+   nearest camera to the person 2 s before a near miss, metres: [2.1, 2.1, 2.2, 2.2, 2.2, 2.3, 2.3, 2.5, 2.5, 2.6]
+Warehouse_018: 1 set(s); drivers {}; near misses 4 over the sets, 4 distinct, by 1 pairs; seconds [65.6, 127.2, 187.3, 295.0]
+   person boxes by metres: 0-5: 1359 (63%)  5-10: 815 (37%)
+   nearest camera to the person 2 s before a near miss, metres: [2.3, 5.6, 5.8, 5.9]
+Warehouse_019: 1 set(s); drivers {}; near misses 6 over the sets, 6 distinct, by 1 pairs; seconds [61.7, 92.9, 147.9, 175.1, 229.3, 259.1]
+   person boxes by metres: 0-5: 1494 (35%)  5-10: 2610 (61%)  10-15: 169 (4%)
+   nearest camera to the person 2 s before a near miss, metres: [1.5, 3.2, 7.1, 7.4, 7.4, 7.4]
+Warehouse_010: 1 set(s); drivers {}; near misses 0 over the sets, 0 distinct, by 0 pairs; seconds []
+   person boxes by metres: 0-5: 1708 (3%)  5-10: 7534 (14%)  10-15: 8847 (16%)  15-20: 7104 (13%)  20-25: 6287 (11%)  25-30: 6495 (12%)  30-40: 10150 (18%)  40-60: 7007 (13%)
+   nearest camera to the person 2 s before a near miss, metres: []
+Warehouse_011: 1 set(s); drivers {}; near misses 0 over the sets, 0 distinct, by 0 pairs; seconds []
+   person boxes by metres: 0-5: 132 (0%)  5-10: 6225 (16%)  10-15: 7202 (19%)  15-20: 5751 (15%)  20-25: 5256 (14%)  25-30: 6990 (18%)  30-40: 6355 (17%)
+   nearest camera to the person 2 s before a near miss, metres: []
+Warehouse_016: 1 set(s); drivers {}; near misses 0 over the sets, 0 distinct, by 0 pairs; seconds []
+   person boxes by metres: 0-5: 3047 (4%)  5-10: 12040 (18%)  10-15: 21573 (31%)  15-20: 17510 (26%)  20-25: 8025 (12%)  25-30: 5885 (9%)  30-40: 553 (1%)
+   nearest camera to the person 2 s before a near miss, metres: []

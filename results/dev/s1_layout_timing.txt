@@ -1,0 +1,8 @@
+144 frames at 24; under 1.5 m from 3.62 s, closest 0.49 m from 4.12 s; the driver first sees the worker at 2.88 s
+view 1: truck from 0.00 s, worker 2.29 s, driver 0.00 s, truck and worker together 2.29 s
+view 2: truck from 2.54 s, worker 0.00 s, driver 3.33 s, truck and worker together 2.54 s
+view 3: truck from 2.42 s, worker 0.00 s, driver 3.62 s, truck and worker together 2.42 s
+view 4: truck from 0.00 s, worker 2.96 s, driver 0.00 s, truck and worker together 2.96 s
+views 1423, 0% of boxes missed: alert in 30/30, median 1.38 s (0.88 to 2.17), 2.75 s before the closest; about the worker 30, driver blind to them 30, a second alert 0
+views 1423, 15% of boxes missed: alert in 30/30, median 1.50 s (0.88 to 2.00), 2.62 s before the closest; about the worker 30, driver blind to them 30, a second alert 0
+views 1423, 30% of boxes missed: alert in 30/30, median 1.44 s (0.88 to 2.17), 2.69 s before the closest; about the worker 30, driver blind to them 30, a second alert 0

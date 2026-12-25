@@ -1,0 +1,31 @@
+{
+ "clip": "Warehouse_026, camera 0, every 2nd frame",
+ "spots": {
+  "shelf wrapped in plastic": {
+   "frames": 900,
+   "person_boxed_in": 785,
+   "median_box": [
+    1118.0,
+    0.0,
+    1154.0,
+    97.0
+   ],
+   "distance_from_camera_m": 25.0,
+   "app_range_m": 30.0,
+   "app_shows_a_person_there_in": 884
+  },
+  "standing forklift with its driver aboard": {
+   "frames": 900,
+   "person_boxed_in": 147,
+   "median_box": [
+    1022.0,
+    12.0,
+    1091.0,
+    176.0
+   ],
+   "distance_from_camera_m": 16.7,
+   "app_range_m": 30.0,
+   "app_shows_a_person_there_in": 142
+  }
+ }
+}

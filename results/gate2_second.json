@@ -1,0 +1,26 @@
+{
+ "scene": "Warehouse_020",
+ "sets": [
+  "01,05,12,16",
+  "00,02,09,18",
+  "03,04,10,11",
+  "13,15,17,19"
+ ],
+ "within_m": 25.0,
+ "match_m": 2.0,
+ "gate_pass": true,
+ "person": {
+  "matched": 115768,
+  "median_m": 0.117,
+  "p90_m": 0.396,
+  "missed_share": 0.152,
+  "ghost_share": 0.096
+ },
+ "forklift": {
+  "matched": 17102,
+  "median_m": 0.318,
+  "p90_m": 0.886,
+  "missed_share": 0.248,
+  "ghost_share": 0.069
+ }
+}

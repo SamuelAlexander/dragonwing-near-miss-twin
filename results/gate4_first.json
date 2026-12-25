@@ -1,0 +1,53 @@
+{
+ "truck_share": 0.458,
+ "walkers_share": 1.0,
+ "cameras": {
+  "0": {
+   "truck_frames": 181,
+   "truck_hit": 62,
+   "truck_share": 0.343,
+   "false_truck_frames": 50,
+   "frames": 900,
+   "false_share": 0.056,
+   "walkers": 8,
+   "walkers_hit": 8
+  },
+  "1": {
+   "truck_frames": 341,
+   "truck_hit": 175,
+   "truck_share": 0.513,
+   "false_truck_frames": 0,
+   "frames": 900,
+   "false_share": 0.0,
+   "walkers": 7,
+   "walkers_hit": 7
+  },
+  "2": {
+   "truck_frames": 71,
+   "truck_hit": 22,
+   "truck_share": 0.31,
+   "false_truck_frames": 25,
+   "frames": 900,
+   "false_share": 0.028,
+   "walkers": 8,
+   "walkers_hit": 8
+  },
+  "3": {
+   "truck_frames": 71,
+   "truck_hit": 45,
+   "truck_share": 0.634,
+   "false_truck_frames": 0,
+   "frames": 900,
+   "false_share": 0.0,
+   "walkers": 7,
+   "walkers_hit": 7
+  }
+ },
+ "checks": {
+  "truck_all_cameras": false,
+  "truck_each_camera": false,
+  "walkers": true,
+  "false_trucks": false
+ },
+ "passed": false
+}

@@ -1,0 +1,4 @@
+VERBOSE: Replacing 309 out of 309 node(s) with delegate (TfLiteQnnDelegate) node, yielding 1 partitions for the whole graph.
+VERBOSE: Replacing 309 out of 309 node(s) with delegate (TfLiteQnnDelegate) node, yielding 1 partitions for the whole graph.
+camera 0 core 0: 1200 frames, 30.0 fps, 2.2 boxes a frame, 0 not delivered
+camera 1 core 0: 1200 frames, 30.0 fps, 3.8 boxes a frame, 0 not delivered

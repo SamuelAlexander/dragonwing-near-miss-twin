@@ -1,0 +1,6 @@
+ready
+NEAR MISS AHEAD {"t": 15.03, "person": 30, "forklift": 34, "risk": 1.0, "seconds": 0.0, "gap": 0.29, "where": [-61.79, -80.11], "blind": false}
+NEAR MISS AHEAD {"t": 16.17, "person": 2, "forklift": 34, "risk": 1.0, "seconds": 0.0, "gap": -0.25, "where": [-62.67, -81.17], "blind": false}
+NEAR MISS AHEAD {"t": 17.23, "person": 31, "forklift": 34, "risk": 0.77, "seconds": 2.8, "gap": -0.18, "where": [-61.12, -84.33], "blind": false}
+NEAR MISS AHEAD {"t": 18.77, "person": 41, "forklift": 34, "risk": 0.97, "seconds": 0.0, "gap": 0.96, "where": [-61.86, -83.67], "blind": false}
+900 steps at 30.0 a second, 0 without all cameras, 0 datagrams too late; 3D view 29.9 fps; ms: tracking and prediction 7.7 (p90 9.4), drawing 20.5 (p90 25.7), from boxes to picture 32.3 (p90 45.6); 4 alerts; 0 of 3584 camera pictures missing

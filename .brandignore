@@ -1,0 +1,5 @@
+# parts of the diagram; the finished picture carries the mark
+images/src/assets/*
+# the red floor is what the app draws on its own 3D floor when it warns, not a graphic laid over a picture
+images/hero.gif  rule:state-fill  # the app's red floor; the old label plate used to cover part of it
+images/replay.gif  rule:state-fill  # the app's red floor, seen from the driver's seat

@@ -1,0 +1,17 @@
+{
+ "filter": "train/prepare.py: COCO 2017 validation photos with a person, without a truck, without a crowd box",
+ "photos": 2331,
+ "by_license": {
+  "Attribution-NonCommercial-NoDerivs License": 622,
+  "Attribution-NonCommercial-ShareAlike License": 709,
+  "Attribution License": 419,
+  "Attribution-ShareAlike License": 184,
+  "Attribution-NoDerivs License": 123,
+  "Attribution-NonCommercial License": 271,
+  "No known copyright restrictions": 3
+ },
+ "noncommercial": 1602,
+ "share_alike": 893,
+ "no_derivatives": 745,
+ "source": "license field of instances_val2017.json"
+}
