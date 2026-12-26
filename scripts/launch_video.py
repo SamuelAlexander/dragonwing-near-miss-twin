@@ -4,8 +4,8 @@
     launch_video.py 16x9 out.png --stills [corner:3.4 ...]
 Each scene is a function that gives (seconds, draw); draw(t) returns the picture under the line of text. LINES has the words, with the second they start.
 Only the demo: it starts in the driver's seat and ends on the rack map, without a card, a score, a repo address or a credit line (those stand in the README and the post).
-Boxes, paths, warnings and numbers are the app's own for that moment. The small print says which kind: staged (our drawing, simulated detections) or synthetic
-(the dataset's rendered scenes, the board's detections). The board scene runs the app on the boxes the board saved. 9:16 keeps 220 px at the top, 440 at the foot, 60 left and 140 right free of words."""
+Boxes, paths, warnings and numbers are the app's own for that moment. Small print stands only in the board scene, to say whose detections those are. That the corner
+is drawn in 3D with simulated detections, and that the camera views of the board scene are rendered, stands in the README and the post texts, not in the film. The board scene runs the app on the boxes the board saved. 9:16 keeps 220 px at the top, 440 at the foot, 60 left and 140 right free of words."""
 import argparse, json, os, re, subprocess, sys
 from pathlib import Path
 import cv2, numpy as np
@@ -16,7 +16,7 @@ import tokens as T
 import explain as X
 from live import Twin
 from replay import between
-from small_print import STAGED, SYNTHETIC, size_for, small_print
+from small_print import size_for, small_print
 from twin.geometry import load_cameras
 from twin.render3d import View3D, driver_seat, lerp, orbit, project
 from twin.screen import ALERT, BONE, COLOR, FILL, INK, plate
@@ -29,7 +29,7 @@ SHAPES = {"16x9": dict(size=(1920, 1080), band=(0, 104), type=54, note=(28, 1052
           "9x16": dict(size=(1080, 1920), band=(220, 150), type=50, note=(60, 1470), low=1480, lift=.24)}
 LINES = {"driver": [(0, "You are driving this forklift"), (1.5, "Can you see the worker?"), (3.2, "Behind the rack. You meet in 2.5 s"), (5.2, "Four cameras saw you both")],
          "corner": [(0, "Two cameras see the forklift, two see the worker"), (2.1, "The floor turns red 2.5 s before they meet"), (4.3, "Only now can the driver see the worker"), (6.1, "They pass 0.5 m apart")],
-         "board": [(0, "Now a real detector, on rendered camera views"), (1.6, "Dragonwing IQ-9075: 4 videos at 30 fps, no cloud")],
+         "board": [(0, "Now with my detector on the board"), (1.6, "Dragonwing IQ-9075: 4 videos at 30 fps, no cloud")],
          "sight": [(0, "A rack map tells it what the driver can't see"), (3.0, "Now the driver can see the worker")]}
 ORDER = ["driver", "corner", "board", "sight"]
 
@@ -77,7 +77,7 @@ def put(im, x, y, parts, size, fill=INK, frame=None, anchor="lt"):
 
 
 def note(im, text, left=0):
-    """What kind of picture this is, small, bottom left (of the part that starts at `left`)."""
+    """Small print, bottom left (of the part that starts at `left`)."""
     small_print(im, text, left + S["note"][0], S["note"][1] - TOP, size_for(W, H))
 
 
@@ -133,7 +133,8 @@ class Filmed:
             put(im, x, y, ((f"Camera {c + 1}", "SemiBold"),), 20)
         left = x0 + 28 if x0 else S["note"][0]
         if alert: card(im, left, y0 + 28, alert[0])
-        note(im, self.words, x0); return im
+        if self.words: note(im, self.words, x0)
+        return im
 
 
 def driver():
@@ -158,7 +159,7 @@ def driver():
                 if shown and o["id"] == event["person"]: o["reveal"] = True
             if not shown: s["conflicts"] = []
         if TALL and shown: seat = look_left(seat, 20 * X.smooth((t - go) / .5))      # a tall picture is too narrow for the rack beside the driver
-        im = v.draw(s, seat if up == 0 else above if up == 1 else climb(seat, above, up)).copy(); note(im, STAGED)
+        im = v.draw(s, seat if up == 0 else above if up == 1 else climb(seat, above, up)).copy()
         if shown and up == 0: card(im, S["note"][0], 28, event["seconds"])
         return im
     return 7.4, draw
@@ -166,7 +167,7 @@ def driver():
 
 def corner():
     look = (18, -35, 55) if not TALL else (20, -35, 55)
-    f = Filmed("runs/clips/staged_corner", ROOT / "runs/clips/staged_corner/scene", "0000,0001,0002,0003", CORNER, 24, 143, (-65.6, -81.3, .5), look, STAGED, hold=.25)
+    f = Filmed("runs/clips/staged_corner", ROOT / "runs/clips/staged_corner/scene", "0000,0001,0002,0003", CORNER, 24, 143, (-65.6, -81.3, .5), look, None, hold=.25)
     def when(t): return .375 + t * .595 if t < 2.1 else 1.625 + max(0.0, t - 3.3)        # slowed up to the warning at 1.62 s, held 1.2 s, then as filmed
     return 7.5, lambda t: f.draw(when(t), 5 * t / 7.5 - 2.5)
 
@@ -174,11 +175,11 @@ def corner():
 def board():
     """Scene 020 at 53.75 s through the app, with the boxes the board saved (runs/bd; made by scene_clip.sh board_020_54b 020 0001,0018,0000,0004 configs/building_a.json 50 14 ...).
     It starts clear; the warning at 54.6 s stays on. In the truth the worker is within 1.5 m of the truck from 56.8 s."""
-    f = Filmed("runs/clips/board_020_54b", os.path.expanduser("~/Datasets/smartspaces-2026/val/Warehouse_020"), "0001,0018,0000,0004", "configs/building_a.json", 30, 240, (-94.8, -65, .5), {"16x9": (16, 110, 55), "4x5": (14, 110, 55), "9x16": (18, 110, 55)}[a.shape], SYNTHETIC, first=105)
+    f = Filmed("runs/clips/board_020_54b", os.path.expanduser("~/Datasets/smartspaces-2026/val/Warehouse_020"), "0001,0018,0000,0004", "configs/building_a.json", 30, 240, (-94.8, -65, .5), {"16x9": (16, 110, 55), "4x5": (14, 110, 55), "9x16": (18, 110, 55)}[a.shape], "Detections from the board", first=105)
     return 3.7, lambda t: f.draw(3.75 + t)
 
 
-def explained(name, run, plan, words, pace, **look):
+def explained(name, run, plan, pace, **look):
     """pace: [(second here, second of the explainer), ...]"""
     here, there = zip(*pace); long = here[-1]
     size = (BW, BH); X.orbit = lambda *v: raised(orbit(*v), size, LOW); X.VIEW.update(look); at = [-1, None, None]
@@ -193,14 +194,14 @@ def explained(name, run, plan, words, pace, **look):
             at[0] += 1; at[1] = f
         f = at[1]
         im = np.full((BH, BW, 3), INK, np.uint8); im[:size[1]] = f
-        note(im, words); return im
+        return im
     return long, draw
 
 
 def sight():
     o = ROOT / "runs/clips/staged_corner"; cams = {c.id[-4:]: c for c in load_cameras(o / "scene")}
     run = X.Run(o, str(o / "cam{}.mp4"), 24, [cams[f"000{i}"] for i in range(4)], ROOT / CORNER)
-    return explained("sight", run, CORNER, STAGED, [(0, .6), (3.0, 3.57), (5.2, 5.8)], azimuth=-35, elevation=52)      # the view opens at 3.57
+    return explained("sight", run, CORNER, [(0, .6), (3.0, 3.57), (5.2, 5.8)], azimuth=-35, elevation=52)      # the view opens at 3.57
 
 
 def wrapped(text):

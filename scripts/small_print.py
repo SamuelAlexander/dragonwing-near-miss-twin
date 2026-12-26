@@ -1,10 +1,11 @@
-"""What kind of picture this is, as small print: "Staged scene, simulated detections". Kept so small that it never pulls the eye from the action.
-A single line per picture, in a bottom corner, white at 60 % with a tight dark edge (readable on a light gray floor), no box, 1.5 % of the picture's shorter side. The plain statement stands in the caption below the clip."""
+"""Whose detections these are, as small print: "Detections from the board". Kept so small that it never pulls the eye from the action.
+That a scene is staged, simulated or rendered stands in the README and the post texts, not in the picture.
+A single line per picture, in a bottom corner, white at 60 % with a tight dark edge (readable on a light gray floor), no box, 1.5 % of the picture's shorter side."""
 from functools import lru_cache
 import cv2, numpy as np
 from PIL import Image, ImageDraw
 from twin.screen import font
-STAGED, SYNTHETIC, REAL = "Staged scene, simulated detections", "Synthetic scene, detections from the board", "Real footage, detections from the board"
+BOARD, REAL = "Detections from the board", "Real footage, detections from the board"
 
 
 def size_for(width, height): return round(.015 * min(width, height))

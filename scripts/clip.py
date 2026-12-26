@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """A README or social clip of a filmed moment (scripts/scene_clip.sh): the camera pictures above, the app's floor below, few words.
-    clip.py <runs/clips/name> <scene> <cameras> <rack map> <out prefix> --from 2 --to 9 --target x,y,z --orbit distance,azimuth,elevation [--say "0:A person and a forklift" ...] [--shapes 4x3,4x5,9x16] [--show 0,1] [--stop 6.4:1.0] [--still 5] [--fps 24] [--note "Staged scene, simulated detections"]
+    clip.py <runs/clips/name> <scene> <cameras> <rack map> <out prefix> --from 2 --to 9 --target x,y,z --orbit distance,azimuth,elevation [--say "0:A person and a forklift" ...] [--shapes 4x3,4x5,9x16] [--show 0,1] [--stop 6.4:1.0] [--still 5] [--fps 24] [--note "" for no small print]
 The app's own code runs over the board's saved boxes from the first frame, so every box, path and warning is its own. --say S:text puts a line at S seconds of the clip; --stop holds a moment (second of the clip : how long).
 9:16 keeps 220 px at the top and 440 px at the foot free. The corner mark comes from the brand folder ($STUDIO/brand)."""
 import argparse, json, os, subprocess, sys
@@ -10,14 +10,14 @@ ROOT = Path(__file__).resolve().parents[1]; sys.path[:0] = [str(ROOT / "src"), s
 from PIL import Image
 import tokens as T
 from live import Twin
-from small_print import SYNTHETIC, small_print
+from small_print import BOARD, small_print
 from twin.geometry import load_cameras
 from twin.render3d import View3D, orbit
 from twin.screen import ALERT, COLOR, FILL, INK, plate
 from twin.sight import Plan
 SHAPES = {"4x3": (1440, 1080), "4x5": (1080, 1350), "9x16": (1080, 1920)}
 ap = argparse.ArgumentParser(); [ap.add_argument(n) for n in ("folder", "scene", "cams", "plan", "out")]; ap.add_argument("--from", dest="a", type=float, default=0); ap.add_argument("--to", type=float, required=True); ap.add_argument("--target", required=True)
-ap.add_argument("--orbit", required=True); ap.add_argument("--say", action="append", default=[]); ap.add_argument("--shapes", default="4x3"); ap.add_argument("--show"); ap.add_argument("--stop"); ap.add_argument("--still", type=float); ap.add_argument("--fps", type=int, default=30); ap.add_argument("--note", default=SYNTHETIC); a = ap.parse_args(); FPS = a.fps
+ap.add_argument("--orbit", required=True); ap.add_argument("--say", action="append", default=[]); ap.add_argument("--shapes", default="4x3"); ap.add_argument("--show"); ap.add_argument("--stop"); ap.add_argument("--still", type=float); ap.add_argument("--fps", type=int, default=30); ap.add_argument("--note", default=BOARD); a = ap.parse_args(); FPS = a.fps
 folder = Path(a.folder); every = {c.id[-4:]: c for c in load_cameras(Path(a.scene).expanduser())}; cams = [every[c] for c in a.cams.split(",")]; n = len(cams); show = [int(v) for v in a.show.split(",")] if a.show else list(range(n)); raw = json.loads(Path(a.plan).read_text()); rows = {}
 for c in range(n):
     for r in map(json.loads, (folder / f"cam{c}.jsonl").open()): rows.setdefault(r["frame"], [[] for _ in range(n)])[c] = [tuple(b) for b in r["boxes"]]
@@ -52,7 +52,7 @@ for shape in a.shapes.split(","):
             im[y:y + ch, x:x + cw] = q[cut:cut + ch]; im[y:y + ch, x:x + 2] = INK; put(im, x, y, ((f"Camera {show[j] + 1}", "SemiBold"),), 20)
         if alert: s = alert[0]; put(im, 28, fy + 28, (("Near miss ahead" if s >= .1 else "Near miss", "Bold"), (f"{s:.1f} s" if s >= .1 else "now", "Bold")), 46, FILL, ALERT)
         text = [t for s, t in says if s <= k / FPS + 1e-6]
-        for i, t in enumerate(reversed(a.note.replace(", ", ",\n").split("\n") if foot else [a.note])): small_print(im, t, 60 if foot else 28, H - foot - 28 - 22 * i)      # two short lines in 9:16
+        if a.note: small_print(im, a.note, 60 if foot else 28, H - foot - 28)
         if text: put(im, W / 2, top + 8, ((text[-1], "SemiBold"),), 40, centre=True)
         pil = Image.fromarray(im); T.paste_bug(pil, colour=shade(pil), lift=.24 if foot else 0.0)
         if pipe: pipe.stdin.write(np.asarray(pil).tobytes())

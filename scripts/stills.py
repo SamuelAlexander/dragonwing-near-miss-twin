@@ -57,7 +57,7 @@ def steps():
         v = n * step; y = round((v - y0) * K); p = np.asarray(cam.to_floor(np.array([[1289., v]])))[0]; d = float(np.hypot(*(p[:2] - cam.centre[:2])))
         if not 443 < v < 487: continue
         cv2.line(im, (0, y), (im.shape[1], y), INK, 6); cv2.line(im, (0, y), (im.shape[1], y), (84, 220, 232), 3); put(im, [(f"{d:.1f} m", "Bold")], 34, im.shape[1] - 30, y, "rm"); far[n] = round(d, 2)
-    put(im, [("Where an 8-bit box can end", "SemiBold")], 52, 30, 30); small_print(im, "Synthetic scene", 24, im.shape[0] - 24); print("camera height", round(float(cam.centre[2]), 2), far)
+    put(im, [("Where an 8-bit box can end", "SemiBold")], 52, 30, 30); print("camera height", round(float(cam.centre[2]), 2), far)
     (ROOT / "results/steps_8bit.json").write_text(json.dumps(dict(frame=name, camera_height_m=round(float(cam.centre[2]), 2), step_px=round(step, 2), line_to_distance_m=far), indent=1) + "\n"); save(im, "steps.jpg")
 
 
@@ -65,7 +65,7 @@ def behind():
     v = cv2.VideoCapture(generated); v.set(cv2.CAP_PROP_POS_FRAMES, moment); q = v.read()[1][:, :, ::-1]; d = np.load(boxes); m = (d["frame"] == moment) & (d["conf"] >= .35); s = q.shape[1] / 1920; x0, y0, w, h, K = 470, 120, 380, 285, 4
     im = cv2.resize(q[y0:y0 + h, x0:x0 + w], None, fx=K, fy=K, interpolation=cv2.INTER_CUBIC); print("boxes", d["cls"][m], d["conf"][m].round(2), d["box"][m].round())
     for k, b in zip(d["cls"][m], d["box"][m] * s): box(im, (b - np.array([x0, y0, x0, y0])) * K, (BONE, AZURE)[k], 7)
-    put(im, [("Two people, and no forklift", "SemiBold")], 46, 30, 30); small_print(im, "AI-generated", 24, im.shape[0] - 24); save(im, "behind.jpg")
+    put(im, [("Two people, and no forklift", "SemiBold")], 46, 30, 30); save(im, "behind.jpg")
 
 
 for job in (training, steps, behind):

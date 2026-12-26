@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]; sys.path[:0] = [str(ROOT / "src"), s
 from PIL import Image
 import tokens as T
 from live import Twin, totals
-from small_print import SYNTHETIC, small_print
+from small_print import BOARD, small_print
 from twin.geometry import load_cameras
 from twin.render3d import View3D, orbit
 from twin.screen import INK, plate
@@ -28,7 +28,7 @@ for f in frames:
     s = twin.state(); s["conflicts"] = []; [o.update(path=[], sigma=[], level="calm") for o in s["objects"]]
     im = view.draw(dict(s, heat=1.0), cam).copy(); clock = f"{f // 1800}:{f // 30 % 60:02d}"; put(im, 40, 40, (("Where the warnings came from", "SemiBold"),), 40); x = 40
     for t in ((("Time", "SemiBold"), (clock, "Bold")), *totals(twin.status())): x += put(im, x, H - 100, t, 32) + 12
-    small_print(im, SYNTHETIC, 40, H - 18)
+    small_print(im, BOARD, 40, H - 18)
     im = Image.fromarray(im); T.paste_bug(im, colour=shade(im)); last = np.asarray(im).tobytes(); p.stdin.write(last)
 for _ in range(30): p.stdin.write(last)
 p.stdin.close(); p.wait(); print(seen, "warnings,", twin.status())

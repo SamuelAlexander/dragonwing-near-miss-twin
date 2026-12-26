@@ -13,7 +13,7 @@ from pathlib import Path
 import cv2, numpy as np
 ROOT = Path(__file__).resolve().parents[1]; sys.path[:0] = [str(ROOT / "src"), str(ROOT / "app")]
 from live import Twin
-from small_print import STAGED, small_print
+from small_print import small_print
 from twin import floorpoint as fp
 from twin.boxes import KINDS
 from twin.geometry import demo_cameras, load_cameras
@@ -153,13 +153,13 @@ def clip_sight(run, view, size, slow=.5):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("clip"); ap.add_argument("boxes"); ap.add_argument("videos"); ap.add_argument("out", type=Path); ap.add_argument("--shapes", default="4x3"); ap.add_argument("--fps", type=float, default=24); ap.add_argument("--still", type=float, nargs="*")
     ap.add_argument("--scene", help="another recording: its folder, with --cams and --plan"); ap.add_argument("--cams"); ap.add_argument("--plan"); ap.add_argument("--event", type=int, default=0, help="which warning, from 0")
-    ap.add_argument("--azimuth", type=float); ap.add_argument("--note", default=STAGED, help="small print, bottom left"); a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True); byid = {c.id[-4:]: c for c in load_cameras(Path(a.scene).expanduser())} if a.scene else {}
+    ap.add_argument("--azimuth", type=float); ap.add_argument("--note", help="small print, bottom left"); a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True); byid = {c.id[-4:]: c for c in load_cameras(Path(a.scene).expanduser())} if a.scene else {}
     run = Run(a.boxes, a.videos, a.fps, [byid[c] for c in a.cams.split(",")] if a.scene else None, a.plan, a.event); plan = json.loads(run.plan_file.read_text())
     if a.azimuth is not None: VIEW["azimuth"] = a.azimuth
     sys.path.insert(0, str(Path.home() / "Projects/studio/brand"))
     try: import tokens as T; from PIL import Image; mark = lambda im: np.asarray(T.paste_bug(Image.fromarray(im)))[..., :3]
     except ImportError: mark = lambda im: im
-    def finish(im): im = im.copy(); h, w = im.shape[:2]; tall = h > 1.5 * w; small_print(im, a.note, 60 if tall else 30, h - (468 if tall else 30)); return mark(im)
+    def finish(im): im = im.copy(); h, w = im.shape[:2]; tall = h > 1.5 * w; a.note and small_print(im, a.note, 60 if tall else 30, h - (468 if tall else 30)); return mark(im)
     for shape in a.shapes.split(","):
         size = SHAPES[shape]; view = View3D(plan, size, look="real")
         for name in ("floor", "meet", "sight") if a.clip == "all" else [a.clip]:

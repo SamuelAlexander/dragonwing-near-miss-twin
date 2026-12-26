@@ -13,13 +13,13 @@ Four ordinary CCTV views become a 3D floor that turns red 2.5 s before a forklif
 
 ![Cameras 1 and 2 see a forklift, cameras 3 and 4 see a worker behind the rack. On the 3D floor below them the crossing turns red while the rack still hides them from each other](images/hero.gif)
 
-*Staged: I drew this corner in 3D and simulated the boxes. The tracks, the prediction and the warning are the app's own.*
+*The tracks, the prediction and the warning are the app's own. The scene isn't real: I staged this corner in 3D and simulated the boxes.*
 
 Here is the app on boxes from the real detector, which runs on the board too:
 
 ![A forklift crosses between the racks with three people around it. On the 3D floor the crossing is red and the chip reads Near miss](images/scenario-busy.gif)
 
-*A busy crossing in a rendered scene the detector never trained on. Red boxes are the pairs about to meet. Two more cameras feed the same floor.*
+*A busy crossing, with the board's own detections. Red boxes are the pairs about to meet. Two more cameras feed the same floor. The scene is rendered, and the detector never trained on it.*
 
 **This is a demo that warns. It is not a safety device.**
 
@@ -33,19 +33,19 @@ That sum is what this project does. It puts everybody from every camera on the s
 
 ![The same moment from the driver's seat: only racks. The clip freezes, the worker lights up behind the rack, and the view lifts off to show both](images/replay.gif)
 
-*"Can you see him?" The same staged scene, drawn from the app's log. The replay can take any viewpoint you like.*
+*"Can you see him?" Drawn from the app's log, and the replay can take any viewpoint you like. It's the same staged corner: my 3D drawing, with simulated boxes.*
 
 ## How it works
 
 ![Four cameras are decoded and resized, YOLOX runs on both NPU cores, the app turns boxes into floor points, tracks, predictions and lines of sight, then draws the 3D floor and sends the warning over MQTT](images/how-it-works.png)
 
-*The pictures in it are my staged corner.* On a phone: [the same diagram for a narrow screen](images/how-it-works-phone.png).
+*The pictures in it are the app's screen on my staged corner, drawn in 3D with simulated boxes.* On a phone: [the same diagram for a narrow screen](images/how-it-works-phone.png).
 
 ### From a box to a spot on the floor
 
 ![A worker with a box around them, seen by camera 3. The bottom of the box is a point on the floor. Cameras 1 and 3 each give an ellipse, and together they make a small one](images/floor.gif)
 
-*A rendered scene, with the board's boxes. "Sure to 0.1 m" is the app's own estimate. Measured on this scene, the median error for people is 0.25 m.*
+*The boxes are the board's. "Sure to 0.1 m" is the app's own estimate. Measured on this scene, the median error for people is 0.25 m. The scene is rendered.*
 
 A calibrated camera can turn a pixel into a spot on the floor, as long as the pixel really is on the floor. The bottom of a box usually is: that's where the feet are.
 
@@ -57,7 +57,7 @@ Each reading carries its own uncertainty, a long thin ellipse pointing away from
 
 ![Both paths grow into the next three seconds, wider the farther they reach. A dashed line shows the closest gap and counts it down, and turns red when the warning starts](images/meet.gif)
 
-*The same rendered scene, with the board's boxes.*
+*The board's boxes and the app's own prediction, on the same rendered scene.*
 
 Every track runs 3 seconds ahead with an uncertainty that widens on the way. For each pair the app finds the closest gap, when it happens, and the chance that it is under 1.5 m from the truck's outline. At 70% or more for 0.2 s, it warns.
 
@@ -67,7 +67,7 @@ Three seconds is not a random choice. A truck at 6 km/h needs about 2.2 s to sto
 
 ![A line from the driver's eye to the worker, cut by a rack and drawn red, then clear as the truck reaches the corner](images/sight.gif)
 
-*My staged corner again, with simulated boxes.*
+*The line is the app's own check against the rack map. The scene is my staged corner again, drawn in 3D with simulated boxes.*
 
 The rack map is a list of boxes with heights. A straight line from the driver's eye to the worker's chest either hits a rack or it doesn't. When it does, the warning adds "Neither can see the other". It describes the corner. It never says who was at fault.
 
@@ -75,7 +75,7 @@ The rack map is a list of boxes with heights. A straight line from the driver's 
 
 ![People walk between the racks, each with a fading path ahead of them, and the floor stays gray](images/scenario-quiet.gif)
 
-*Most of a shift should look like this: people walking, no truck near them, no warning. The scene is rendered.*
+*Most of a shift should look like this: people walking, no truck near them, no warning. The boxes are the board's, the scene is rendered.*
 
 ![Four views of a real warehouse. The moving forklift has a blue box in most of them, people have white ones](images/scenario-real.gif)
 
@@ -83,7 +83,7 @@ The rack map is a list of boxes with heights. A straight line from the driver's 
 
 ![A worker and a forklift pass each other in an open hall. Both are boxed and on the floor, and nothing turns red](images/miss.gif)
 
-*A miss from the final test, on a rendered scene. The app sees both, but they pass 1.4 m apart, and it expected a little more room than my 1.5 m limit.*
+*A miss from the final test, with the board's boxes. The app sees both, but they pass 1.4 m apart, and it expected a little more room than my 1.5 m limit. The scene is rendered.*
 
 ## What you need
 
@@ -108,7 +108,7 @@ The racks are a short list you write yourself. [`configs/warehouse_022.json`](co
 
 ![The same five seconds twice. Before: the stock model boxes a rack as a truck, and the floor turns red around a worker beside it. After: only the people are boxed and the floor stays gray](images/before-after.gif)
 
-*A rendered scene. On the left a truck wheel sticks out of the rack: the app believed there was one inside.*
+*Both sides show the app on boxes from the board. On the left a truck wheel sticks out of the rack: the app believed there was one inside. The scene is rendered.*
 
 COCO has no forklift class. The training set is 44,600 pictures from the dataset's rendered warehouses, COCO photos of people, and 934 real photos, most of them with a forklift ([`train/PHOTOS.md`](train/PHOTOS.md) lists every source and license). My first detector had no real forklifts and missed a real one more than half the time.
 
@@ -163,7 +163,7 @@ By AP50 the 8 bits cost little: 0.80 stays 0.80 for people, and 0.77 becomes 0.7
 
 ![The board's own screen: four camera pictures on the left, the 3D floor on the right. A forklift comes around a rack, the crossing turns red and the warning count goes up](images/live.gif)
 
-*Recorded by the board while it ran the four videos, both NPU cores and the 3D view. The four views are rendered, played at camera speed; I added the small label. This is scene 020; yours will be quieter.*
+*Recorded by the board while it ran the four videos, both NPU cores and the 3D view. The four views are rendered videos, played at camera speed; I added the small "Detections from the board". This is scene 020; yours will be quieter.*
 
 You need Qualcomm's IMSDK 2.1 container set up on the board, as in [their guide](https://dragonwingdocs.qualcomm.com/Ubuntu/devices/iq9075-evk/set-up-the-device). Clone the repo on the board too; don't copy the folder, its `.venv` won't run there. Put step 1's `calibration.json` and four videos in `runs/board`, named `cam0.mp4` to `cam3.mp4`. Recording needs `gst-launch-1.0` or `ffmpeg`. Then, on the board:
 
@@ -190,7 +190,7 @@ The first command feeds the live app the boxes of a forklift and a worker who me
 
 ![The driver's view down an aisle, nothing but racks. The clip stops, a red figure shows through the rack on the left and the floor ahead turns red, then the view lifts off to show both](images/replay-staged.gif)
 
-*The clip these two commands make. The boxes are simulated here, so it shows the replay and not the detector.*
+*The clip these two commands make, drawn from the app's log. The corner is my 3D drawing and its boxes are simulated, so it shows the replay and not the detector.*
 
 ## Step 6: score the warnings
 
@@ -266,7 +266,7 @@ No picture was dropped in any of the six runs. The last row leaves out decoding 
 
 ![Five minutes in seven seconds: orange spots grow on the floor at the corners where warnings came, while the clocks for moving and idle forklifts run](images/heat.gif)
 
-*Five minutes of scene 020, a rendered one. False alarms leave spots too, so read it as where the app rang.*
+*Five minutes of scene 020, with the board's boxes. False alarms leave spots too, so read it as where the app rang. The scene is rendered.*
 
 Send `heat` to the MQTT topic `twin/view` and the floor shows where the warnings came from. The status message adds how long forklifts moved and how long they stood idle, as a total and never per driver.
 
@@ -276,7 +276,7 @@ The staged corner rings a single warning, but it has help: its simulated detecto
 
 ![An AI-generated picture of a yellow forklift seen from behind. The worker beside it and its driver have white person boxes, the forklift itself has none](images/behind.jpg)
 
-*This picture is AI-generated. The forklift is seen from straight behind: its driver and the worker have boxes, the truck has none.*
+*The board's boxes on a forklift seen from straight behind: its driver and the worker have them, the truck has none. The picture itself is AI-generated.*
 
 - The score comes from synthetic video. In those scenes people sometimes walk straight through a forklift, so not all its near misses are realistic.
 - The final alert score comes from scenes 017 to 019, one empty hall the detector never saw, with three cameras. It's a small, easy test: three pairs of a person and a truck make all 20 near misses, ten of them the same crossing on a loop. Everyone is within 10 m of a camera that sees them, and the trucks do about 1 m/s.
