@@ -165,7 +165,19 @@ By AP50 the 8 bits cost little: 0.80 stays 0.80 for people, and 0.77 becomes 0.7
 
 *Recorded by the board while it ran the four videos, both NPU cores and the 3D view. The four views are rendered videos, played at camera speed; I added the small "Detections from the board". This is scene 020; yours will be quieter.*
 
-You need Qualcomm's IMSDK 2.1 container set up on the board, as in [their guide](https://dragonwingdocs.qualcomm.com/Ubuntu/devices/iq9075-evk/set-up-the-device). Clone the repo on the board too; don't copy the folder, its `.venv` won't run there. Put step 1's `calibration.json` and four videos in `runs/board`, named `cam0.mp4` to `cam3.mp4`. Recording needs `gst-launch-1.0` or `ffmpeg`. Then, on the board:
+Decoding and detection run in Qualcomm's IMSDK 2.1 container. On the board, install Docker and a compiler (`moderngl` is built there), and add [Qualcomm's two files](https://imsdkdocs.qualcomm.com/archives/2.0.0/advanced/docker) that tell Docker what the container may use:
+
+```bash
+sudo apt update && sudo apt install docker.io git curl python3-venv python3-dev build-essential
+sudo mkdir -p /etc/cdi /etc/docker/env
+BASE=https://git.codelinaro.org/clo/le/sdk-tools/-/raw/fcc71f5f12791f77d8174cb5772eab6c785578d7/qimsdk-debian
+sudo curl -fL --retry 5 --retry-delay 10 -o /etc/cdi/qimsdk.json "$BASE/cdi/qcs9075_ubuntu_desktop_qimsdk.json?inline=false"
+sudo curl -fL --retry 5 --retry-delay 10 -o /etc/docker/env/qimsdk.env "$BASE/env/qcs9075_ubuntu_desktop_qimsdk.env?inline=false"
+```
+
+**Gotcha:** that server limits downloads. If a line ends with error 429, wait a few minutes and run it again.
+
+Clone the repo on the board too; don't copy the folder, its `.venv` won't run there. Make the folder `runs/board` in it, and put step 1's `calibration.json` and four videos there, `Camera_0000.mp4` to `Camera_0003.mp4` renamed to `cam0.mp4` to `cam3.mp4`. Recording needs `gst-launch-1.0` or `ffmpeg`. Then, on the board:
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install moderngl==5.13.0 numpy==2.5.5 pillow==13.0.0 scipy==1.18.1 paho-mqtt==2.2.0
@@ -173,13 +185,13 @@ app/start_container.sh
 LIVE="--video runs/live/screen.mp4" app/run_all.sh models/twin_s960/model.tflite 0=person,1=forklift runs/live
 ```
 
-Only decoding and detection run in the container. After five silent minutes you get a line per camera, `30.0 fps, 0 not delivered`, a summary, and the recording. This scene is calm, so `0 alerts` is right. With a broker such as `mosquitto` on the board, add `--mqtt localhost` to `LIVE` for warnings on the topic `twin/alert`.
+The first start downloads the container, 4 GB on disk. After five silent minutes you get a line per camera, `30.0 fps, 0 not delivered`, a summary, and the recording. This scene is calm, so `0 alerts` is right. With a broker such as `mosquitto` on the board, add `--mqtt localhost` to `LIVE` for warnings on the topic `twin/alert`.
 
-**Gotcha:** the dataset's videos carry the color tag `bt470bg`, and the board's hardware decoder refuses them. [`app/detect.py`](app/detect.py) relabels it on the way in. Files tagged `bt709` fail too, with `Buffer pool activation failed`: encode them again as bt601.
+**Gotcha:** the dataset's videos carry the color tag `bt470bg`, and the board's hardware decoder refuses them. [`app/detect.py`](app/detect.py) relabels it on the way in. Files with an sRGB transfer tag (`iec61966-2-1`) fail too, with `Buffer pool activation failed`. Encode them again as bt601 and set the tags with ffmpeg's `setparams` filter.
 
 ## Step 5: watch the near miss again
 
-The app logs what it knew at every step, and the replay is drawn from that log alone. To try it without a board, let the staged scene run on your computer. It needs `ffmpeg` and `mosquitto`:
+The app logs what it knew at every step, and the replay is drawn from that log alone. To try it without a board, let the staged scene run on your computer. It needs `ffmpeg` and `mosquitto`, on Ubuntu also `mosquitto-clients`:
 
 ```bash
 scripts/live_check.sh staged --staged

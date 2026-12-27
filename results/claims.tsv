@@ -85,3 +85,4 @@ px2000	2,000 pixels	config	scripts/staged_boxes.py	FEWEST = {"forklift": 2000}	v
 px6700	6,700 pixels	config	results/staged_corner/threshold.txt	6700 30 draws	a setting tried on simulated boxes: the stricter value of the same rule
 missed5	5 of 20	derived	-	-	20 near misses less the 15 caught, results/final/alerts.json
 gap05	0.5 m	derived	results/dev/s1_layout_timing.txt	closest 0.49 m from 4.12 s	staged scene, simulated boxes: 0.49 m, rounded; on screen in the hero clip and the launch video
+container	4 GB	external	https://github.com/SamuelAlexander/dragonwing-driver-monitoring/blob/main/results/setup/disk.log	3.99GB	docker image ls on the IQ-9075, IMSDK 2.1.0 image, 15 Dec 2026
