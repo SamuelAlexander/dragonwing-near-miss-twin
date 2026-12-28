@@ -168,7 +168,7 @@ By AP50 the 8 bits cost little: 0.80 stays 0.80 for people, and 0.77 becomes 0.7
 Decoding and detection run in Qualcomm's IMSDK 2.1 container. On the board, install Docker and a compiler (`moderngl` is built there), and add [Qualcomm's two files](https://imsdkdocs.qualcomm.com/archives/2.0.0/advanced/docker) that tell Docker what the container may use:
 
 ```bash
-sudo apt update && sudo apt install docker.io git curl python3-venv python3-dev build-essential
+sudo apt update && sudo apt install docker.io qcom-fastrpc1 git curl python3-venv python3-dev build-essential
 sudo mkdir -p /etc/cdi /etc/docker/env
 BASE=https://git.codelinaro.org/clo/le/sdk-tools/-/raw/fcc71f5f12791f77d8174cb5772eab6c785578d7/qimsdk-debian
 sudo curl -fL --retry 5 --retry-delay 10 -o /etc/cdi/qimsdk.json "$BASE/cdi/qcs9075_ubuntu_desktop_qimsdk.json?inline=false"
